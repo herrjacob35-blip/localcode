@@ -1,0 +1,36 @@
+[package]
+name = "localcode"
+version = "0.0.1"
+edition = "2021"
+license = "Apache-2.0"
+description = "A native code editor with an AI assistant for locally hosted language models"
+repository = "https://github.com/herrjacob35-blip/localcode"
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "localcode"
+path = "src/main.rs"
+
+[dependencies]
+
+[dev-dependencies]
+
+[build-dependencies]
+
+[[bench]]
+name = "bench_main"
+harness = false
+
+[[bench]]
+name = "bench_buffer"
+harness = false
+
+[[bench]]
+name = "bench_render"
+harness = false
+
+[[bench]]
+name = "bench_highlight"
+harness = false

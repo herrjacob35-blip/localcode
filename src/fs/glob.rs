@@ -1,0 +1,14 @@
+// SPDX-License-Identifier: Apache-2.0
+//! Glob module for localcode.
+
+/// Public scaffold for the glob module.
+#[derive(Debug, Default)]
+pub struct Glob;
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn scaffold_is_constructible() {
+        let _ = super::Glob;
+    }
+}

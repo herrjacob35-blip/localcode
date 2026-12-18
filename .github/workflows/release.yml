@@ -1,0 +1,62 @@
+# SPDX-License-Identifier: Apache-2.0
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - run: cargo build --release --locked --target ${{ matrix.target }}
+      - name: Package Linux binary
+        if: runner.os == 'Linux'
+        run: |
+          mkdir -p dist
+          cp target/${{ matrix.target }}/release/localcode dist/localcode-${{ matrix.target }}
+          cd dist
+          sha256sum localcode-${{ matrix.target }} > localcode-${{ matrix.target }}.sha256
+      - name: Package Windows binary
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item target/${{ matrix.target }}/release/localcode.exe dist/localcode-${{ matrix.target }}.exe
+          Get-FileHash dist/localcode-${{ matrix.target }}.exe -Algorithm SHA256 |
+            ForEach-Object { "$($_.Hash.ToLower())  localcode-${{ matrix.target }}.exe" } |
+            Set-Content dist/localcode-${{ matrix.target }}.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: localcode-${{ matrix.target }}
+          path: dist/*
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: localcode-*
+          path: release-files
+          merge-multiple: true
+      - name: Create GitHub release and attach checksums
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" release-files/* --generate-notes

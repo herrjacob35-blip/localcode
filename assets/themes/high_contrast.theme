@@ -1,0 +1,4 @@
+# localcode theme scaffold
+background = #000000
+foreground = #ffffff
+accent = #ffff00

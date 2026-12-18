@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=localcode
+Comment=Code editor with a local-model assistant
+Exec=localcode %F
+Terminal=false
+Categories=Development;TextEditor;
+MimeType=text/plain;
