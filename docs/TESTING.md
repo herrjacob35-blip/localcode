@@ -39,6 +39,7 @@ AI tests cover untrusted context delimiters, local history save/delete, and
 Ollama model discovery against a loopback socket.
 Diff tests cover line operations, inline differences, and accepted/rejected
 hunk application.
+LSP tests cover JSON-RPC encoding, capability parsing, and diagnostic ranges.
 
 The full planned test suite includes buffer property tests, parser mutation
 tests, atomic-save/recovery/path-safety tests, a network policy test, and local

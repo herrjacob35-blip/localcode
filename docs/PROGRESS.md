@@ -141,6 +141,18 @@
 - **Stubbed:** diff widget rendering, hunk offset rebasing, conflict-aware patch
   application, rename/working-copy detail, and live git watcher/gutter refresh
   remain future work.
-- **Next:** Phase 11 optional LSP client.
+- **Next:** Phase 12 hardening.
+
+## Phase 11 — Optional LSP
+
+- **Works:** JSON-RPC 2.0 request/notification/response types, Content-Length
+  stdio transport with bounded headers and bodies, fixed-argument LSP server
+  process startup, capability negotiation, diagnostics parsing, and hover,
+  definition, and completion request helpers. LSP remains disabled by default
+  and returns a disabled client when gated off.
+- **Stubbed:** didOpen/didChange/didClose document synchronization, diagnostics
+  UI, hover/definition/completion UI, server configuration, restart, and
+  cancellation are not yet implemented.
+- **Next:** Phase 12 hardening and reliability.
 
 This is still not a usable code editor or release-quality beta.

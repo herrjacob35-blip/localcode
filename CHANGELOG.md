@@ -50,4 +50,7 @@
   character diff, pending/accepted/rejected hunks, unified/side-by-side diff
   view state, fixed-argument read-only git status/diff, and per-line gutter
   markers.
+- Added Phase 11 optional LSP: JSON-RPC 2.0 request/notification encoding,
+  Content-Length stdio transport, bounded child-server startup, capability
+  negotiation, diagnostics, hover, definition, and completion requests.
 - Graphics, editing, and local AI features remain unimplemented.

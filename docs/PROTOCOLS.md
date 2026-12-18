@@ -46,6 +46,14 @@ optional `event` names and newline-joined `data` fields.
 The mock server listens only on `127.0.0.1:11434` and serves model-list,
 Ollama chat, OpenAI model-list, and OpenAI chat-completion-style responses.
 
+## LSP subset
+
+The optional client launches a user-configured server only when enabled. It
+uses stdio `Content-Length` framing, JSON-RPC 2.0 initialize/initialized
+messages, and bounded request/notification/response messages. The initial
+feature set is diagnostics, hover, definition, and completion. Document
+synchronization and live editor integration are not implemented in Phase 11.
+
 ## Other planned protocols
 
 - **Ollama:** local `/api/tags` model discovery and streaming `/api/chat`.

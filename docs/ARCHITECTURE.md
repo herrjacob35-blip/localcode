@@ -40,6 +40,10 @@ Phase 10 separates diff operations from approval UI. Line/inline diffs are
 pure bounded operations; hunks carry explicit decisions and verify source
 match before application. Git integration uses fixed argument arrays and is
 read-only.
+Phase 11 adds an optional stdio LSP client behind a setting gate. It frames
+JSON-RPC with Content-Length, bounds server output, negotiates a minimal
+capability set, and provides diagnostics/hover/definition/completion result
+types. It starts no server process unless explicitly enabled.
 
 ## Data flow planned for implementation
 

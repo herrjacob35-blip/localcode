@@ -34,6 +34,10 @@ Phase 10 diff code provides data structures and fixed git invocations but
 diff/hunk widgets, live gutter refresh, and rename/conflict handling are not
 yet complete.
 
+Phase 11 LSP support is not document-synchronized yet. It cannot provide
+live diagnostics or hover/definition/completion until didOpen/didChange,
+notification handling, and editor-LSP transport integration are implemented.
+
 Planned limitations for the first release include no macOS support, no terminal,
 limited original-font Unicode coverage, and no complex text shaping or
 right-to-left layout. The current X11 backend delivers raw keycodes rather than
