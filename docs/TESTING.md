@@ -37,6 +37,8 @@ JSON/network tests cover parsing/writing/pointers, malformed/deep JSON,
 mutation fuzzing, loopback policy, chunked decoding, and a loopback HTTP socket.
 AI tests cover untrusted context delimiters, local history save/delete, and
 Ollama model discovery against a loopback socket.
+Diff tests cover line operations, inline differences, and accepted/rejected
+hunk application.
 
 The full planned test suite includes buffer property tests, parser mutation
 tests, atomic-save/recovery/path-safety tests, a network policy test, and local

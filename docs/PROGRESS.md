@@ -116,7 +116,7 @@
 - **Stubbed:** HTTPS/TLS, DNS rebinding defenses beyond loopback policy,
   multipart, proxy support, and full streaming socket integration into the
   AI session remain future work.
-- **Next:** Phase 10 diff and optional git.
+- **Next:** Phase 9 local AI.
 
 ## Phase 9 — Local AI
 
@@ -129,6 +129,18 @@
 - **Stubbed:** live UI streaming, server model picker UI, project-snippet
   gathering, inline ghost text integration, AI chat panel rendering, and
   approval-only diff application remain future work.
-- **Next:** Phase 10 Myers/inline diffs and patch review.
+- **Next:** Phase 11 optional LSP.
+
+## Phase 10 — Diff and VCS
+
+- **Works:** bounded Myers-style line diff, shortest-edit-script operations,
+  inline character diff, pending/accepted/rejected hunk state, source
+  validation before hunk application, unified/side-by-side diff view state,
+  fixed-argument read-only `git status` and `git diff`, porcelain status parsing,
+  and per-line added/modified/deleted gutter markers.
+- **Stubbed:** diff widget rendering, hunk offset rebasing, conflict-aware patch
+  application, rename/working-copy detail, and live git watcher/gutter refresh
+  remain future work.
+- **Next:** Phase 11 optional LSP client.
 
 This is still not a usable code editor or release-quality beta.

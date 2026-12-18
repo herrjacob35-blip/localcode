@@ -46,4 +46,8 @@
   actions, cancellation tokens, approximate budgeting, untrusted delimiters,
   local chat-history save/delete, inline-completion debounce state, and AI
   panel state.
+- Added Phase 10 diff and VCS: bounded Myers-style line diff, intra-line
+  character diff, pending/accepted/rejected hunks, unified/side-by-side diff
+  view state, fixed-argument read-only git status/diff, and per-line gutter
+  markers.
 - Graphics, editing, and local AI features remain unimplemented.

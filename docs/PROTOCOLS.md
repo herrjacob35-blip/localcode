@@ -1,8 +1,8 @@
 # Platform and service protocol notes
 
 This document records the deliberately small protocol subsets used by
-localcode. Only the platform section below is implemented through Phase 2. Ollama,
-OpenAI-compatible APIs, and LSP are planned; no model/network client exists yet.
+localcode. Platform, JSON/network, local-AI, and read-only Git surfaces exist
+through Phase 10. LSP and AI UI streaming remain planned.
 
 ## Linux X11 subset
 

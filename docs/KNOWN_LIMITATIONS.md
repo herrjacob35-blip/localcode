@@ -30,6 +30,10 @@ Phase 9 provides AI backend/session primitives but not yet a live chat panel,
 model picker UI, project context search, inline ghost text, or AI diff
 application UI. AI output is never applied directly.
 
+Phase 10 diff code provides data structures and fixed git invocations but
+diff/hunk widgets, live gutter refresh, and rename/conflict handling are not
+yet complete.
+
 Planned limitations for the first release include no macOS support, no terminal,
 limited original-font Unicode coverage, and no complex text shaping or
 right-to-left layout. The current X11 backend delivers raw keycodes rather than

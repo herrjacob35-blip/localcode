@@ -36,6 +36,10 @@ Phase 9 adds local backend abstractions above that protocol layer. Backend
 requests are loopback-checked, context is previewable and delimited, cancel
 tokens stop response processing, and AI output is held only in session/result
 state without any direct file mutation.
+Phase 10 separates diff operations from approval UI. Line/inline diffs are
+pure bounded operations; hunks carry explicit decisions and verify source
+match before application. Git integration uses fixed argument arrays and is
+read-only.
 
 ## Data flow planned for implementation
 
