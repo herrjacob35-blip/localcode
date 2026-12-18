@@ -16,10 +16,16 @@ these assets is a primary risk.
 - The network boundary is loopback-only by default; any future opt-in to a
   non-loopback server requires a persistent warning.
 
-## Planned mitigations
+## Mitigations implemented through Phase 12
 
 Bound parsers and protocol sizes; use timeouts; normalize project paths; save
 atomically; preview AI context; require diff approval; never invoke a shell;
 keep logging free of file contents and prompts by default; and provide a safe
-mode that disables optional integrations. These controls are not all
-implemented in the current Phase 0 scaffold.
+mode that disables optional integrations.
+
+Panic reports are written to the state directory and contain version, OS,
+location, panic payload, and backtrace only, not buffer/file contents. The
+logging and AI-history paths remain local. Child processes use fixed argument
+arrays; shell execution is not available. Network access remains
+loopback-only unless explicitly enabled, and JSON/config/gitignore parsers
+are bounded or mutation-tested.

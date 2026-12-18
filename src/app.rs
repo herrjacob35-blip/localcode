@@ -193,6 +193,7 @@ pub fn run() -> Result<()> {
         Request::Launch(options) => {
             let directories = DirectorySet::resolve(options.config_dir)?;
             logging::init(&directories.state)?;
+            crate::panic_hook::install(&directories.state);
             logging::log("INFO", "localcode startup")?;
             if options.safe_mode {
                 println!("localcode safe mode is enabled");

@@ -40,6 +40,8 @@ Ollama model discovery against a loopback socket.
 Diff tests cover line operations, inline differences, and accepted/rejected
 hunk application.
 LSP tests cover JSON-RPC encoding, capability parsing, and diagnostic ranges.
+Hardening tests cover panic-report path, bounded config parsing, safe-mode
+defaults, and mutation-style gitignore input.
 
 The full planned test suite includes buffer property tests, parser mutation
 tests, atomic-save/recovery/path-safety tests, a network policy test, and local

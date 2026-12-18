@@ -14,3 +14,7 @@ Benchmarks use `std::time` without a third-party harness. Record machine,
 toolchain, build mode, workload, and measured result before claiming a target.
 The regression budget and results will be established after the corresponding
 subsystems exist.
+
+Phase 12 adds bounded parser/config/process sizes and mutation tests, but no
+performance benchmark result has been recorded. Cold-start, typing, idle CPU,
+and large-file scrolling targets remain the release acceptance criteria.

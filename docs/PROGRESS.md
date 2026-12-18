@@ -153,6 +153,19 @@
 - **Stubbed:** didOpen/didChange/didClose document synchronization, diagnostics
   UI, hover/definition/completion UI, server configuration, restart, and
   cancellation are not yet implemented.
-- **Next:** Phase 12 hardening and reliability.
+- **Next:** Phase 13 release.
+
+## Phase 12 — Hardening
+
+- **Works:** panic-hook crash reports under the state directory without file
+  contents or prompts, panic location/version/OS/backtrace metadata, safe-mode
+  settings that disable AI/LSP/non-loopback/in-place completion behavior,
+  bounded key=value config parsing, fixed-argument process spawning, mutation
+  tests for JSON/config/gitignore inputs, existing network-policy tests,
+  high-contrast/focus toolkit primitives, and explicit threat/performance docs.
+- **Stubbed:** crash report UI, recovery snapshot restoration, full fuzz
+  harnesses for every parser, accessibility automation, and measured performance
+  benchmarks remain future work.
+- **Next:** Phase 13 release documentation and packaging.
 
 This is still not a usable code editor or release-quality beta.

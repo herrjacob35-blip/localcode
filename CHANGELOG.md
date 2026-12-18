@@ -53,4 +53,8 @@
 - Added Phase 11 optional LSP: JSON-RPC 2.0 request/notification encoding,
   Content-Length stdio transport, bounded child-server startup, capability
   negotiation, diagnostics, hover, definition, and completion requests.
+- Added Phase 12 hardening: panic crash reports in the state directory,
+  safe-mode settings, bounded config parsing and fixed-argument process
+  spawning, mutation tests for config/gitignore/JSON, and explicit threat,
+  testing, and performance documentation.
 - Graphics, editing, and local AI features remain unimplemented.
