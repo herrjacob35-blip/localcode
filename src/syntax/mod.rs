@@ -14,14 +14,7 @@ pub mod language;
 pub mod state;
 pub mod token;
 
-/// Public scaffold for the syntax module.
-#[derive(Debug, Default)]
-pub struct Mod;
-
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn scaffold_is_constructible() {
-        let _ = super::Mod;
-    }
-}
+pub use highlighter::Highlighter;
+pub use language::{detect_language, Language};
+pub use state::LexState;
+pub use token::{Span, TokenKind};

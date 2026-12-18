@@ -1,14 +1,20 @@
 // SPDX-License-Identifier: Apache-2.0
-//! Lang Plain module for localcode.
+//! Plain-text lexer.
 
-/// Public scaffold for the lang plain module.
-#[derive(Debug, Default)]
-pub struct LangPlain;
+use super::state::LexState;
+use super::token::{Span, TokenKind};
 
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn scaffold_is_constructible() {
-        let _ = super::LangPlain;
+pub fn lex(line: &str, _state: LexState) -> (Vec<Span>, LexState) {
+    if line.is_empty() {
+        (Vec::new(), LexState::Normal)
+    } else {
+        (
+            vec![Span {
+                start: 0,
+                end: line.chars().count(),
+                kind: TokenKind::Plain,
+            }],
+            LexState::Normal,
+        )
     }
 }

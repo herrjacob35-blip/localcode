@@ -26,6 +26,9 @@ paths, iterative bounded directory walks, glob/gitignore matching, atomic
 same-directory writes with fsync and permission preservation, state-dir
 recovery snapshots, polling change stamps, recent-project state, and bounded
 find-in-files. Directory and document UIs remain later phases.
+Phase 7 adds language detection and per-line lexer state. The highlighter
+returns bounded token spans and only carries state that can affect the next
+line, enabling later edit-triggered incremental re-highlighting.
 
 ## Data flow planned for implementation
 

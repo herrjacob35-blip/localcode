@@ -1,14 +1,23 @@
 // SPDX-License-Identifier: Apache-2.0
-//! Lang Toml module for localcode.
+//! TOML key, table, literal, and comment lexer.
 
-/// Public scaffold for the lang toml module.
-#[derive(Debug, Default)]
-pub struct LangToml;
+use super::highlighter::lex_words;
+use super::state::LexState;
+use super::token::{Span, TokenKind};
 
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn scaffold_is_constructible() {
-        let _ = super::LangToml;
+pub const KEYWORDS: &[&str] = &["true", "false"];
+
+pub fn lex(line: &str, state: LexState) -> (Vec<Span>, LexState) {
+    let (mut spans, end) = lex_words(line, state, KEYWORDS, &[], Some("#"), false);
+    let text = line.trim_start();
+    if text.starts_with('[') {
+        if let Some(close) = line.find(']') {
+            spans.push(Span {
+                start: line.find('[').unwrap_or(0),
+                end: close + 1,
+                kind: TokenKind::Attribute,
+            });
+        }
     }
+    (spans, end)
 }

@@ -93,6 +93,17 @@
   persistence, quick-open UI, rename/delete confirmation, external-change
   reload/overwrite/compare actions, and background find-in-files threading
   remain future work.
-- **Next:** Phase 7 incremental syntax highlighting.
+- **Next:** Phase 8 JSON and networking.
+
+## Phase 7 — Syntax highlighting
+
+- **Works:** language detection from extensions, filenames, and shebangs;
+  per-line normal/string/block-comment lexer state; incremental re-highlight
+  storage; keyword/string/number/comment/operator token spans; and lexers for
+  Rust, Python, C/C++, JSON, TOML, YAML, Shell, Markdown, and plain text.
+- **Stubbed:** exact regex/token boundary behavior, Markdown nested constructs,
+  embedded-language regions, and automatic redraw integration with the editor
+  view remain future work.
+- **Next:** Phase 8 JSON parser and networking.
 
 This is still not a usable code editor or release-quality beta.

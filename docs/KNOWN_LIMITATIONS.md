@@ -17,6 +17,10 @@ Phase 6 provides filesystem APIs but not yet a project explorer, tabbed file
 loading/saving UI, quick open, background find-in-files, external-change
 dialogs, or persisted session restore.
 
+Phase 7 syntax highlighting is lexically bounded and not semantically complete:
+it does not parse embedded languages, perform full Markdown parsing, or cover
+every language-specific literal and edge case.
+
 Planned limitations for the first release include no macOS support, no terminal,
 limited original-font Unicode coverage, and no complex text shaping or
 right-to-left layout. The current X11 backend delivers raw keycodes rather than

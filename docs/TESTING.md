@@ -31,6 +31,8 @@ Buffer tests cover UTF-8 insert/delete, line-index consistency, and
 hand-written seeded property sequences for random edits.
 Filesystem tests cover atomic replacement, read-only targets, recovery snapshots,
 project traversal normalization, and gitignore-style negation.
+Syntax tests cover language detection across all supported families and
+deterministic incremental state for Rust block comments.
 
 The full planned test suite includes buffer property tests, parser mutation
 tests, atomic-save/recovery/path-safety tests, a network policy test, and local

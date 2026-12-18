@@ -34,4 +34,7 @@
   walking, glob and .gitignore-style matching, atomic same-directory writes,
   read-only/full-disk error paths, recovery snapshots, polling change detection,
   recent projects, permissions, and bounded find-in-files.
+- Added Phase 7 syntax highlighting: extension/shebang language detection,
+  per-line lexer state, incremental re-highlight storage, and lexers for Rust,
+  Python, C/C++, JSON, TOML, YAML, Shell, Markdown, and plain text.
 - Graphics, editing, and local AI features remain unimplemented.

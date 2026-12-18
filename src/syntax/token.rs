@@ -1,14 +1,25 @@
 // SPDX-License-Identifier: Apache-2.0
-//! Token module for localcode.
+//! Syntax token kinds and source spans.
 
-/// Public scaffold for the token module.
-#[derive(Debug, Default)]
-pub struct Token;
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum TokenKind {
+    Plain,
+    Keyword,
+    Type,
+    Identifier,
+    String,
+    Number,
+    Comment,
+    Operator,
+    Punctuation,
+    Attribute,
+    Heading,
+    Link,
+}
 
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn scaffold_is_constructible() {
-        let _ = super::Token;
-    }
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Span {
+    pub start: usize,
+    pub end: usize,
+    pub kind: TokenKind,
 }
