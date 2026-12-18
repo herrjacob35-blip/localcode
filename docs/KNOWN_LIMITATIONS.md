@@ -26,6 +26,10 @@ require future implementation or explicit opt-in policy work. Streaming is
 parsed into bounded protocol primitives but is not yet integrated into an AI
 session or cancellable UI.
 
+Phase 9 provides AI backend/session primitives but not yet a live chat panel,
+model picker UI, project context search, inline ghost text, or AI diff
+application UI. AI output is never applied directly.
+
 Planned limitations for the first release include no macOS support, no terminal,
 limited original-font Unicode coverage, and no complex text shaping or
 right-to-left layout. The current X11 backend delivers raw keycodes rather than

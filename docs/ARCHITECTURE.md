@@ -32,6 +32,10 @@ line, enabling later edit-triggered incremental re-highlighting.
 Phase 8 adds bounded JSON and loopback HTTP primitives. JSON parsing rejects
 oversized/deep input, HTTP requests enforce loopback policy and socket/body
 limits, and chunked/NDJSON/SSE parsing remains isolated from platform UI.
+Phase 9 adds local backend abstractions above that protocol layer. Backend
+requests are loopback-checked, context is previewable and delimited, cancel
+tokens stop response processing, and AI output is held only in session/result
+state without any direct file mutation.
 
 ## Data flow planned for implementation
 

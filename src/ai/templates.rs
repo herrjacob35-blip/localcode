@@ -1,14 +1,24 @@
 // SPDX-License-Identifier: Apache-2.0
-//! Templates module for localcode.
+//! Explain/fix/refactor/document/test prompt templates.
 
-/// Public scaffold for the templates module.
-#[derive(Debug, Default)]
-pub struct Templates;
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum TemplateAction {
+    Explain,
+    Fix,
+    Refactor,
+    Document,
+    Test,
+}
 
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn scaffold_is_constructible() {
-        let _ = super::Templates;
-    }
+pub fn render(action: TemplateAction, language: &str, selection: &str) -> String {
+    let instruction = match action {
+        TemplateAction::Explain => "Explain the following code clearly.",
+        TemplateAction::Fix => {
+            "Fix bugs in the following code. Return only a replacement for the code."
+        }
+        TemplateAction::Refactor => "Refactor the following code without changing behavior.",
+        TemplateAction::Document => "Add concise documentation to the following code.",
+        TemplateAction::Test => "Write focused tests for the following code.",
+    };
+    format!("{instruction}\nLanguage: {language}\n<selection>\n{selection}\n</selection>")
 }

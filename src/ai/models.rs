@@ -1,14 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
-//! Models module for localcode.
+//! Local model metadata and capability detection.
 
-/// Public scaffold for the models module.
-#[derive(Debug, Default)]
-pub struct Models;
-
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn scaffold_is_constructible() {
-        let _ = super::Models;
-    }
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ModelInfo {
+    pub id: String,
+    pub name: String,
+    pub streaming: bool,
 }

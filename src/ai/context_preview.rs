@@ -1,14 +1,19 @@
 // SPDX-License-Identifier: Apache-2.0
-//! Context Preview module for localcode.
+//! Exact context preview before sending.
 
-/// Public scaffold for the context preview module.
-#[derive(Debug, Default)]
-pub struct ContextPreview;
+use super::context::AiContext;
 
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn scaffold_is_constructible() {
-        let _ = super::ContextPreview;
+#[derive(Debug, Clone, Default)]
+pub struct ContextPreview {
+    pub approved: bool,
+    pub text: String,
+}
+
+impl ContextPreview {
+    pub fn from_context(context: &AiContext, max_chars: usize) -> Self {
+        Self {
+            approved: false,
+            text: context.preview(max_chars),
+        }
     }
 }

@@ -1,14 +1,17 @@
 // SPDX-License-Identifier: Apache-2.0
-//! Prompt module for localcode.
+//! Chat prompt assembly.
 
-/// Public scaffold for the prompt module.
-#[derive(Debug, Default)]
-pub struct Prompt;
+use super::session::{ChatMessage, ChatRole};
 
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn scaffold_is_constructible() {
-        let _ = super::Prompt;
+pub fn render(messages: &[ChatMessage]) -> String {
+    let mut text = String::new();
+    for message in messages {
+        let role = match message.role {
+            ChatRole::System => "system",
+            ChatRole::User => "user",
+            ChatRole::Assistant => "assistant",
+        };
+        text.push_str(&format!("{role}: {}\n", message.content));
     }
+    text
 }

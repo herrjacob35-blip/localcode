@@ -1,14 +1,13 @@
 // SPDX-License-Identifier: Apache-2.0
-//! Safety module for localcode.
+//! Prompt delimiting and AI safety invariants.
 
-/// Public scaffold for the safety module.
-#[derive(Debug, Default)]
-pub struct Safety;
+pub const CONTEXT_START: &str = "<localcode-untrusted-file-content>";
+pub const CONTEXT_END: &str = "</localcode-untrusted-file-content>";
 
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn scaffold_is_constructible() {
-        let _ = super::Safety;
-    }
+pub fn delimit(text: &str) -> String {
+    format!("{CONTEXT_START}\n{text}\n{CONTEXT_END}")
+}
+
+pub fn is_safe_output(text: &str) -> bool {
+    text.len() <= 16 * 1024 * 1024 && !text.contains('\0')
 }

@@ -1,14 +1,17 @@
 // SPDX-License-Identifier: Apache-2.0
-//! Budget module for localcode.
+//! Approximate token budget based on UTF-8 characters.
 
-/// Public scaffold for the budget module.
-#[derive(Debug, Default)]
-pub struct Budget;
+pub fn approximate_tokens(text: &str) -> usize {
+    text.chars().count().div_ceil(4)
+}
 
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn scaffold_is_constructible() {
-        let _ = super::Budget;
+pub fn truncate_to_chars(text: &str, max_chars: usize) -> &str {
+    if text.len() <= max_chars {
+        return text;
     }
+    let mut end = max_chars;
+    while end > 0 && !text.is_char_boundary(end) {
+        end -= 1;
+    }
+    &text[..end]
 }

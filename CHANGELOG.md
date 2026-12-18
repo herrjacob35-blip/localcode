@@ -41,4 +41,9 @@
   loopback-only host policy, HTTP URL parsing, HTTP/1.1 requests and bounded
   responses, chunked transfer decoding, NDJSON/SSE parsing, and a local mock
   Ollama/OpenAI-compatible server example.
+- Added Phase 9 AI foundations: LocalBackend trait, Ollama and llama.cpp
+  model/chat operations, context assembly and preview, prompt templates and
+  actions, cancellation tokens, approximate budgeting, untrusted delimiters,
+  local chat-history save/delete, inline-completion debounce state, and AI
+  panel state.
 - Graphics, editing, and local AI features remain unimplemented.

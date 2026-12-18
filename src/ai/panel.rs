@@ -1,14 +1,15 @@
 // SPDX-License-Identifier: Apache-2.0
-//! Panel module for localcode.
+// SPDX-License-Identifier: Apache-2.0
+//! AI chat panel state.
 
-/// Public scaffold for the panel module.
-#[derive(Debug, Default)]
-pub struct Panel;
+use super::cancel::CancelToken;
+use super::session::AiSession;
 
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn scaffold_is_constructible() {
-        let _ = super::Panel;
-    }
+#[derive(Debug, Clone, Default)]
+pub struct Panel {
+    pub session: AiSession,
+    pub draft: String,
+    pub streaming: bool,
+    pub selected_model: Option<String>,
+    pub cancel: CancelToken,
 }

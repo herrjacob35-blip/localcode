@@ -16,14 +16,5 @@ pub mod safety;
 pub mod session;
 pub mod templates;
 
-/// Public scaffold for the ai module.
-#[derive(Debug, Default)]
-pub struct Mod;
-
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn scaffold_is_constructible() {
-        let _ = super::Mod;
-    }
-}
+pub use backend::LocalBackend;
+pub use session::{AiSession, ChatMessage, ChatRole};

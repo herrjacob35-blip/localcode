@@ -116,6 +116,19 @@
 - **Stubbed:** HTTPS/TLS, DNS rebinding defenses beyond loopback policy,
   multipart, proxy support, and full streaming socket integration into the
   AI session remain future work.
-- **Next:** Phase 9 local AI backends and chat/completion actions.
+- **Next:** Phase 10 diff and optional git.
+
+## Phase 9 — Local AI
+
+- **Works:** `LocalBackend` interface, Ollama `/api/tags` and `/api/chat`,
+  llama.cpp OpenAI-compatible `/v1/models` and `/v1/chat/completions`, model
+  metadata and capability detection, bounded context assembly, exact preview
+  text with untrusted delimiters, explain/fix/refactor/document/test templates,
+  approximate token budgeting, thread-safe cancellation, saved/deleted local
+  chat history, inline-completion debounce state, and chat panel state.
+- **Stubbed:** live UI streaming, server model picker UI, project-snippet
+  gathering, inline ghost text integration, AI chat panel rendering, and
+  approval-only diff application remain future work.
+- **Next:** Phase 10 Myers/inline diffs and patch review.
 
 This is still not a usable code editor or release-quality beta.

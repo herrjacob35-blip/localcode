@@ -35,6 +35,8 @@ Syntax tests cover language detection across all supported families and
 deterministic incremental state for Rust block comments.
 JSON/network tests cover parsing/writing/pointers, malformed/deep JSON,
 mutation fuzzing, loopback policy, chunked decoding, and a loopback HTTP socket.
+AI tests cover untrusted context delimiters, local history save/delete, and
+Ollama model discovery against a loopback socket.
 
 The full planned test suite includes buffer property tests, parser mutation
 tests, atomic-save/recovery/path-safety tests, a network policy test, and local

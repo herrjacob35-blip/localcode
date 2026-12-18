@@ -1,14 +1,20 @@
 // SPDX-License-Identifier: Apache-2.0
-//! Backend module for localcode.
+//! Local model backend trait and health state.
 
-/// Public scaffold for the backend module.
-#[derive(Debug, Default)]
-pub struct Backend;
+use crate::error::Result;
 
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn scaffold_is_constructible() {
-        let _ = super::Backend;
-    }
+use super::cancel::CancelToken;
+use super::models::ModelInfo;
+
+pub trait LocalBackend {
+    fn name(&self) -> &str;
+    fn health(&mut self) -> Result<bool>;
+    fn list_models(&mut self) -> Result<Vec<ModelInfo>>;
+    fn chat(
+        &mut self,
+        model: &str,
+        prompt: &str,
+        cancel: &CancelToken,
+        on_chunk: &mut dyn FnMut(&str),
+    ) -> Result<String>;
 }
