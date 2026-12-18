@@ -2,8 +2,12 @@
 
 This repository is early development. It can show a simple software-rendered
 canvas in a native Linux/X11 or Windows window, but it does not yet provide
-text rendering, widgets, editing, file/project operations, syntax highlighting,
-a network client, or an AI assistant. No release binary is available.
+widgets, editing, file/project operations, syntax highlighting, a network
+client, or an AI assistant. No release binary is available.
+
+The original bitmap font currently covers ASCII, selected Latin-1, common
+editor symbols, and box-drawing characters. Complex shaping, ligatures,
+grapheme clusters, and right-to-left layout are not implemented.
 
 Planned limitations for the first release include no macOS support, no terminal,
 limited original-font Unicode coverage, and no complex text shaping or

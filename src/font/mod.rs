@@ -10,6 +10,11 @@ pub mod metrics;
 pub mod rasterizer;
 pub mod width;
 
+pub use cache::GlyphCache;
+pub use glyph::{Glyph, Pattern7};
+pub use metrics::FontMetrics;
+pub use rasterizer::Rasterizer;
+
 /// Public scaffold for the font module.
 #[derive(Debug, Default)]
 pub struct Mod;

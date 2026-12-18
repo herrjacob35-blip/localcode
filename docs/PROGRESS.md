@@ -36,4 +36,17 @@
 - **Next:** Phase 3 original font data, rasterizer, glyph cache, and display
   width handling.
 
+## Phase 3 — Original font
+
+- **Works:** original 5x7 ASCII bitmap patterns for every ASCII scalar,
+  selected Latin-1 and box-drawing/arrows, replacement fallback glyph,
+  nearest-neighbor rasterization at 8–96 pixels, font metrics, tab/combining/
+  wide-character display-width helpers, bounded 4096-entry glyph cache, and
+  startup text rendering of the "localcode" title.
+- **Stubbed:** complex text shaping, ligatures, grapheme clusters, right-to-left
+  layout, international keyboard input, and the complete Unicode font remain
+  outside the 0.0.1 font implementation.
+- **Next:** Phase 4 Widget trait, layout, theme, focus, scrolling, and the UI
+  toolkit widgets plus widget_gallery.
+
 This is still not a usable code editor or release-quality beta.

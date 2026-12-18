@@ -1,14 +1,31 @@
 // SPDX-License-Identifier: Apache-2.0
-//! Data Symbols module for localcode.
+//! Original box-drawing, arrow, and programming-symbol patterns.
 
-/// Public scaffold for the data symbols module.
-#[derive(Debug, Default)]
-pub struct DataSymbols;
+use super::glyph::Pattern7;
 
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn scaffold_is_constructible() {
-        let _ = super::DataSymbols;
-    }
+/// Returns patterns for common editor symbols outside ASCII.
+pub fn pattern(character: char) -> Option<Pattern7> {
+    let rows = match character {
+        '\u{2500}' => [0, 0, 0, 31, 0, 0, 0],
+        '\u{2502}' => [4, 4, 4, 4, 4, 4, 4],
+        '\u{250c}' => [0, 0, 16, 16, 16, 16, 31],
+        '\u{2510}' => [0, 0, 1, 1, 1, 1, 31],
+        '\u{2514}' => [31, 16, 16, 16, 16, 0, 0],
+        '\u{2518}' => [31, 1, 1, 1, 1, 0, 0],
+        '\u{251c}' => [4, 4, 20, 31, 20, 4, 4],
+        '\u{2524}' => [4, 4, 21, 31, 21, 4, 4],
+        '\u{252c}' => [0, 0, 31, 31, 31, 4, 4],
+        '\u{2534}' => [4, 4, 31, 31, 31, 0, 0],
+        '\u{253c}' => [4, 4, 31, 31, 31, 4, 4],
+        '\u{2190}' => [0, 4, 8, 31, 8, 4, 0],
+        '\u{2191}' => [4, 14, 4, 4, 4, 4, 0],
+        '\u{2192}' => [0, 4, 2, 31, 2, 4, 0],
+        '\u{2193}' => [0, 4, 4, 4, 4, 14, 4],
+        '\u{2026}' => [0, 0, 0, 0, 0, 21, 0],
+        '\u{2260}' => [0, 31, 2, 31, 8, 31, 0],
+        '\u{2264}' => [2, 4, 8, 16, 8, 4, 31],
+        '\u{2265}' => [16, 8, 4, 2, 4, 8, 31],
+        _ => return None,
+    };
+    Some(Pattern7::new(rows))
 }

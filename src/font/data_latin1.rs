@@ -1,14 +1,35 @@
 // SPDX-License-Identifier: Apache-2.0
-//! Data Latin1 module for localcode.
+//! Original basic Latin-1 glyph patterns.
 
-/// Public scaffold for the data latin1 module.
-#[derive(Debug, Default)]
-pub struct DataLatin1;
+use super::glyph::Pattern7;
 
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn scaffold_is_constructible() {
-        let _ = super::DataLatin1;
-    }
+/// Returns patterns for selected Latin-1 letters and punctuation.
+pub fn pattern(character: char) -> Option<Pattern7> {
+    let rows = match character {
+        'À' => [14, 17, 17, 31, 17, 17, 17],
+        'Á' => [14, 17, 17, 31, 17, 17, 17],
+        'Ä' => [17, 14, 17, 31, 17, 17, 17],
+        'Ç' => [14, 17, 16, 16, 17, 14, 4],
+        'É' => [31, 16, 16, 30, 16, 16, 31],
+        'Ñ' => [21, 25, 21, 19, 17, 17, 17],
+        'Ö' => [17, 14, 17, 17, 17, 17, 14],
+        'Ü' => [17, 17, 17, 17, 17, 17, 14],
+        'ß' => [30, 17, 17, 30, 19, 17, 30],
+        'à' => [4, 10, 14, 1, 15, 17, 15],
+        'á' => [2, 4, 14, 1, 15, 17, 15],
+        'ä' => [10, 0, 14, 1, 15, 17, 15],
+        'ç' => [0, 14, 16, 16, 14, 4, 8],
+        'é' => [2, 4, 14, 17, 31, 16, 14],
+        'ñ' => [10, 5, 30, 17, 17, 17, 17],
+        'ö' => [10, 0, 14, 17, 17, 17, 14],
+        'ü' => [10, 0, 17, 17, 17, 19, 13],
+        '\u{00a0}' => [0, 0, 0, 0, 0, 0, 0],
+        '\u{00a9}' => [14, 17, 23, 21, 23, 17, 14],
+        '\u{00b0}' => [12, 18, 12, 0, 0, 0, 0],
+        '\u{00b7}' => [0, 0, 0, 6, 6, 0, 0],
+        '\u{00d7}' => [0, 17, 10, 4, 10, 17, 0],
+        '\u{00f7}' => [0, 6, 6, 31, 6, 6, 0],
+        _ => return None,
+    };
+    Some(Pattern7::new(rows))
 }

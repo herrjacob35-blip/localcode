@@ -3,6 +3,7 @@
 
 use crate::cli::{self, Request};
 use crate::error::Result;
+use crate::font::Rasterizer;
 use crate::gfx::color::Color;
 use crate::gfx::damage::Damage;
 use crate::gfx::framebuffer::Framebuffer;
@@ -65,8 +66,25 @@ pub fn run() -> Result<()> {
 
 fn draw_canvas(framebuffer: &mut Framebuffer) {
     let (width, height) = framebuffer.size();
-    let mut painter = Painter::new(framebuffer);
-    painter.clear(Color::rgb(30, 32, 36));
-    painter.fill_rect(Rect::new(0, 0, width, 1), Color::rgb(52, 56, 64));
-    painter.fill_rect(Rect::new(0, 0, 1, height), Color::rgb(52, 56, 64));
+    {
+        let mut painter = Painter::new(framebuffer);
+        painter.clear(Color::rgb(30, 32, 36));
+        painter.fill_rect(Rect::new(0, 0, width, 1), Color::rgb(52, 56, 64));
+        painter.fill_rect(Rect::new(0, 0, 1, height), Color::rgb(52, 56, 64));
+    }
+    if let Ok(rasterizer) = Rasterizer::new(16) {
+        let mut x = 18_i32;
+        let y = 24_i32;
+        for character in "localcode".chars() {
+            if let Ok(glyph) = rasterizer.rasterize(character) {
+                rasterizer.draw(
+                    framebuffer,
+                    crate::gfx::geometry::Point { x, y },
+                    &glyph,
+                    Color::rgb(220, 224, 232),
+                );
+                x = x.saturating_add(i32::try_from(glyph.advance).unwrap_or(12));
+            }
+        }
+    }
 }

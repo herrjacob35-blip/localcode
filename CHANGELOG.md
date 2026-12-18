@@ -13,4 +13,8 @@
   image blitting, and coalescing dirty-region tracking.
 - Added native damage presentation using X11 ZPixmap/PutImage and Win32 GDI,
   including a rendered canvas on startup and redraw after resize/expose.
+- Added the original bitmap font: five-by-seven ASCII patterns, selected
+  Latin-1 and box-drawing glyphs, nearest-neighbor scaling, metrics, fallback
+  glyph, display-width helpers, and a 4096-entry glyph cache.
+- Startup now draws the "localcode" title with the original bitmap font.
 - Graphics, editing, and local AI features remain unimplemented.

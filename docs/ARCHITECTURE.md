@@ -12,8 +12,9 @@ isolated supporting subsystems. `main.rs` is a small binary entry point and
 Phase 0 created the module boundaries and public scaffolds. Phase 1 added a
 native window interface and event processing. Phase 2 adds a bounded RGBA
 software surface, clipping/painter primitives, image compositing, damage
-tracking, and native presentation. Font rendering and widgets are later
-phases; the current window draws only a simple canvas.
+tracking, and native presentation. Phase 3 adds an original bitmap font,
+glyph cache, metrics, and display-width policy. Widgets and editing remain
+later phases.
 
 ## Data flow planned for implementation
 
