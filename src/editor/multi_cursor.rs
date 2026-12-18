@@ -1,14 +1,35 @@
 // SPDX-License-Identifier: Apache-2.0
-//! Multi Cursor module for localcode.
+//! Bounded set of independent cursors and selections.
 
-/// Public scaffold for the multi cursor module.
-#[derive(Debug, Default)]
-pub struct MultiCursor;
+use super::cursor::Cursor;
+use super::selection::Selection;
 
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn scaffold_is_constructible() {
-        let _ = super::MultiCursor;
+#[derive(Debug, Clone, Default)]
+pub struct MultiCursor {
+    pub cursors: Vec<Cursor>,
+    pub selections: Vec<Selection>,
+}
+
+impl MultiCursor {
+    pub fn new(primary: usize) -> Self {
+        Self {
+            cursors: vec![Cursor::new(primary)],
+            selections: vec![Selection::collapsed(primary)],
+        }
+    }
+    pub fn add(&mut self, offset: usize) {
+        if self.cursors.len() >= 64 {
+            return;
+        }
+        if self.cursors.iter().any(|cursor| cursor.offset == offset) {
+            return;
+        }
+        self.cursors.push(Cursor::new(offset));
+        self.selections.push(Selection::collapsed(offset));
+    }
+    pub fn clamp(&mut self, len: usize) {
+        for cursor in &mut self.cursors {
+            cursor.clamp(len);
+        }
     }
 }

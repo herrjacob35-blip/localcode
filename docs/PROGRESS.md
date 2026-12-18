@@ -46,7 +46,7 @@
 - **Stubbed:** complex text shaping, ligatures, grapheme clusters, right-to-left
   layout, international keyboard input, and the complete Unicode font remain
   outside the 0.0.1 font implementation.
-- **Next:** Phase 5 editor core.
+- **Next:** Phase 4 UI toolkit.
 
 ## Phase 4 — UI toolkit
 
@@ -63,7 +63,22 @@
   native accessibility, drag-and-drop, or all advanced rendering states.
   Keyboard text input depends on the platform UTF-16 path and X11 keymap
   translation remains incomplete.
-- **Next:** Phase 5 buffer, line index, cursors, selections, history, search,
-  replace, keymap, indentation, brackets, comments, folding, view, and gutter.
+- **Next:** Phase 5 editor core.
+
+## Phase 5 — Editor core
+
+- **Works:** 256 MiB bounded UTF-8 buffer, byte-boundary-safe insert/delete,
+  naive-to-line-start line index, cursor and ordered selection types,
+  64-cursor limit, undo/redo history, plain/case/whole-word search, reverse
+  replacement, tab/space indentation, stack-free bracket matching, line
+  comment helpers, indentation fold regions, gutter sizing, UTF-8/binary
+  encoding detection, LF/CRLF/ mixed line-ending detection, word boundaries,
+  whitespace cleanup, keymap actions, large-file threshold, and visible
+  viewport state. The native app now inserts and deletes text, tracks cursor
+  line/column, and exposes undo/redo through the editor model.
+- **Stubbed:** multi-cursor editing, column selection, zoom, wrap, search UI,
+  gutter markers, file-backed documents, and editor rendering beyond the
+  small text-input surface remain future phases.
+- **Next:** Phase 6 files and project operations.
 
 This is still not a usable code editor or release-quality beta.

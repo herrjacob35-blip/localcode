@@ -1,14 +1,24 @@
 // SPDX-License-Identifier: Apache-2.0
-//! Replace module for localcode.
+//! Replacement range application.
 
-/// Public scaffold for the replace module.
-#[derive(Debug, Default)]
-pub struct Replace;
+use super::buffer::Buffer;
+use super::search::{find_all, SearchOptions};
+use crate::error::Result;
 
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn scaffold_is_constructible() {
-        let _ = super::Replace;
+pub fn replace_all(
+    buffer: &mut Buffer,
+    needle: &str,
+    replacement: &str,
+    options: SearchOptions,
+) -> Result<usize> {
+    if needle.is_empty() {
+        return Ok(0);
     }
+    let matches = find_all(buffer.text(), needle, options);
+    let mut count = 0;
+    for (start, end) in matches.into_iter().rev() {
+        buffer.replace(start, end, replacement)?;
+        count += 1;
+    }
+    Ok(count)
 }

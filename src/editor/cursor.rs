@@ -1,14 +1,20 @@
 // SPDX-License-Identifier: Apache-2.0
-//! Cursor module for localcode.
+//! A UTF-8 byte-offset cursor.
 
-/// Public scaffold for the cursor module.
-#[derive(Debug, Default)]
-pub struct Cursor;
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct Cursor {
+    pub offset: usize,
+    pub preferred_column: Option<usize>,
+}
 
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn scaffold_is_constructible() {
-        let _ = super::Cursor;
+impl Cursor {
+    pub const fn new(offset: usize) -> Self {
+        Self {
+            offset,
+            preferred_column: None,
+        }
+    }
+    pub fn clamp(&mut self, len: usize) {
+        self.offset = self.offset.min(len);
     }
 }

@@ -1,14 +1,20 @@
 // SPDX-License-Identifier: Apache-2.0
-//! Large File module for localcode.
+//! Large-file degraded-mode thresholds.
 
-/// Public scaffold for the large file module.
-#[derive(Debug, Default)]
-pub struct LargeFile;
+pub const DEFAULT_LARGE_FILE_BYTES: u64 = 20 * 1024 * 1024;
 
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn scaffold_is_constructible() {
-        let _ = super::LargeFile;
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct LargeFileMode {
+    pub threshold: u64,
+}
+
+impl LargeFileMode {
+    pub const fn default_threshold() -> Self {
+        Self {
+            threshold: DEFAULT_LARGE_FILE_BYTES,
+        }
+    }
+    pub const fn enabled(&self, size: u64) -> bool {
+        size >= self.threshold
     }
 }

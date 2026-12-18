@@ -1,14 +1,11 @@
 // SPDX-License-Identifier: Apache-2.0
-//! Session module for localcode.
+// SPDX-License-Identifier: Apache-2.0
+//! Open-tab and cursor session metadata.
 
-/// Public scaffold for the session module.
-#[derive(Debug, Default)]
-pub struct Session;
+use std::path::PathBuf;
 
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn scaffold_is_constructible() {
-        let _ = super::Session;
-    }
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Session {
+    pub open_paths: Vec<PathBuf>,
+    pub active: Option<usize>,
 }

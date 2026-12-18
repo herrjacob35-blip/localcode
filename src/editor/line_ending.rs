@@ -1,14 +1,21 @@
 // SPDX-License-Identifier: Apache-2.0
-//! Line Ending module for localcode.
+//! Line-ending detection and preservation.
 
-/// Public scaffold for the line ending module.
-#[derive(Debug, Default)]
-pub struct LineEnding;
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub enum LineEnding {
+    #[default]
+    Lf,
+    CrLf,
+    CrlfMixed,
+}
 
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn scaffold_is_constructible() {
-        let _ = super::LineEnding;
+pub fn detect(text: &str) -> LineEnding {
+    let lf = text.as_bytes().iter().filter(|b| **b == b'\n').count();
+    let crlf = text.as_bytes().windows(2).filter(|w| w == b"\r\n").count();
+    match (lf, crlf) {
+        (_, 0) if lf > 0 => LineEnding::Lf,
+        (lf, crlf) if lf == crlf => LineEnding::CrLf,
+        (0, 0) => LineEnding::Lf,
+        _ => LineEnding::CrlfMixed,
     }
 }

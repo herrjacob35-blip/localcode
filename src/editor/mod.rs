@@ -23,14 +23,6 @@ pub mod view;
 pub mod whitespace;
 pub mod word_boundary;
 
-/// Public scaffold for the editor module.
-#[derive(Debug, Default)]
-pub struct Mod;
-
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn scaffold_is_constructible() {
-        let _ = super::Mod;
-    }
-}
+pub use buffer::Buffer;
+pub use history::{Edit, History};
+pub use line_index::LineIndex;

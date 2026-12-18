@@ -23,4 +23,10 @@
   lists/tabs/dropdowns/trees/splits, menus/toolbars/status bars, dialogs,
   notifications, find/command palette/settings states, and a native gallery
   example.
+- Added the Phase 5 editor core: bounded UTF-8 buffer, maintained line index,
+  cursors and selections, 64-cursor limit, grouped undo/redo history, plain
+  search and replace, indentation, bracket matching, comment toggles,
+  indentation folds, gutter widths, encoding and line-ending detection,
+  word navigation, whitespace cleanup, keymap actions, large-file thresholds,
+  and visible-line viewport state.
 - Graphics, editing, and local AI features remain unimplemented.

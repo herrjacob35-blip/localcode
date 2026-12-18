@@ -1,14 +1,16 @@
 // SPDX-License-Identifier: Apache-2.0
-//! Whitespace module for localcode.
+//! Whitespace cleanup helpers.
 
-/// Public scaffold for the whitespace module.
-#[derive(Debug, Default)]
-pub struct Whitespace;
+pub fn trim_trailing(text: &mut String) {
+    let mut output: Vec<&str> = text.split('\n').collect();
+    for line in &mut output {
+        *line = line.trim_end_matches([' ', '\t']);
+    }
+    *text = output.join("\n");
+}
 
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn scaffold_is_constructible() {
-        let _ = super::Whitespace;
+pub fn ensure_final_newline(text: &mut String) {
+    if !text.ends_with('\n') {
+        text.push('\n');
     }
 }

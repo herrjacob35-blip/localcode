@@ -17,7 +17,10 @@ glyph cache, metrics, and display-width policy. Widgets and editing remain
 later phases. Phase 4 adds bounded toolkit state and the Widget/UiEvent
 contract for focus, hit testing, layout, scrolling, controls, overlays, and
 application panels. Widgets remain data/state components until the editor
-view phase adds direct text-buffer rendering.
+view phase adds direct text-buffer rendering. Phase 5 adds a bounded UTF-8
+buffer, line index, cursor/selection, history, search/replace, and small
+editor view primitives. The native app maps UTF-16 text and key events into
+these operations while file/document and syntax surfaces remain separate.
 
 ## Data flow planned for implementation
 

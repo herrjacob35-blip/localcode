@@ -9,6 +9,10 @@ The original bitmap font currently covers ASCII, selected Latin-1, common
 editor symbols, and box-drawing characters. Complex shaping, ligatures,
 grapheme clusters, and right-to-left layout are not implemented.
 
+The Phase 5 editor core provides text-buffer operations but the full multi-tab
+editor, column selection, zoom, wrapping, find UI, gutter, file loading, and
+document save behavior are not yet implemented.
+
 Planned limitations for the first release include no macOS support, no terminal,
 limited original-font Unicode coverage, and no complex text shaping or
 right-to-left layout. The current X11 backend delivers raw keycodes rather than

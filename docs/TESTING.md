@@ -27,6 +27,8 @@ setting `LOCALCODE_TEST_X11=1` and running
 With an X11 display, run `cargo run --example widget_gallery` to open the
 native toolkit gallery. Layout tests cover split/inset layout, focus cycling,
 scroll clamping, text input, and checkbox state.
+Buffer tests cover UTF-8 insert/delete, line-index consistency, and
+hand-written seeded property sequences for random edits.
 
 The full planned test suite includes buffer property tests, parser mutation
 tests, atomic-save/recovery/path-safety tests, a network policy test, and local

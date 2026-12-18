@@ -2,6 +2,11 @@
 //! Application startup and top-level command dispatch.
 
 use crate::cli::{self, Request};
+use crate::editor::cursor::Cursor;
+use crate::editor::history::{Edit, History};
+use crate::editor::line_index::LineIndex;
+use crate::editor::view::View;
+use crate::editor::Buffer;
 use crate::error::Result;
 use crate::font::Rasterizer;
 use crate::gfx::color::Color;
@@ -26,6 +31,11 @@ struct UiState {
     checkbox: Checkbox,
     input: TextInput,
     focus: FocusManager,
+    buffer: Buffer,
+    cursor: Cursor,
+    history: History,
+    line_index: LineIndex,
+    view: View,
 }
 
 impl UiState {
@@ -40,12 +50,19 @@ impl UiState {
         focus.set(1);
         let _ = width;
         let _ = height;
+        let buffer = Buffer::new("").unwrap_or_default();
+        let line_index = LineIndex::rebuild(buffer.text());
         Self {
             theme: Theme::dark(),
             button,
             checkbox,
             input,
             focus,
+            buffer,
+            cursor: Cursor::new(0),
+            history: History::default(),
+            line_index,
+            view: View::new(30),
         }
     }
     fn resize(&mut self, width: u32, height: u32) {
@@ -59,7 +76,7 @@ impl UiState {
             width.saturating_sub(48).min(320),
             32,
         ));
-        let _ = height;
+        self.view.visible_lines = height.saturating_sub(220).max(1) as usize / 16;
     }
     fn handle(&mut self, event: UiEvent) -> bool {
         if let UiEvent::Key {
@@ -70,6 +87,87 @@ impl UiState {
         {
             self.focus.next();
             return true;
+        }
+        if let UiEvent::Text { code_unit } = event {
+            if self.focus.focused() == Some(3) {
+                if let Some(character) = char::from_u32(u32::from(code_unit)) {
+                    if !character.is_control() {
+                        let text = character.to_string();
+                        if let Ok(end) = self.buffer.insert(self.cursor.offset, &text) {
+                            self.history.record(Edit {
+                                start: self.cursor.offset,
+                                inserted: text,
+                                removed: String::new(),
+                            });
+                            self.cursor.offset = end;
+                            self.line_index = LineIndex::rebuild(self.buffer.text());
+                            self.input.set_text(self.buffer.text());
+                            return true;
+                        }
+                    }
+                }
+            }
+        }
+        if let UiEvent::Key {
+            pressed: true,
+            code,
+            ..
+        } = event
+        {
+            if self.focus.focused() == Some(3) {
+                match code {
+                    8 => {
+                        if self.cursor.offset > 0 {
+                            let start = self.buffer.text()[..self.cursor.offset]
+                                .char_indices()
+                                .next_back()
+                                .map_or(0, |(index, _)| index);
+                            if let Ok(removed) = self.buffer.delete(start, self.cursor.offset) {
+                                self.history.record(Edit {
+                                    start,
+                                    inserted: String::new(),
+                                    removed,
+                                });
+                                self.cursor.offset = start;
+                                self.line_index = LineIndex::rebuild(self.buffer.text());
+                                self.input.set_text(self.buffer.text());
+                                return true;
+                            }
+                        }
+                    }
+                    37 => {
+                        self.cursor.offset = self.cursor.offset.saturating_sub(1);
+                        self.cursor.offset = self.buffer.clamp_offset(self.cursor.offset);
+                        return true;
+                    }
+                    39 => {
+                        self.cursor.offset = (self.cursor.offset + 1).min(self.buffer.len());
+                        self.cursor.offset = self.buffer.clamp_offset(self.cursor.offset);
+                        return true;
+                    }
+                    122 => {
+                        if let Ok(undid) = self.history.undo(&mut self.buffer) {
+                            if undid {
+                                self.line_index = LineIndex::rebuild(self.buffer.text());
+                                self.input.set_text(self.buffer.text());
+                                self.cursor.offset = self.cursor.offset.min(self.buffer.len());
+                                return true;
+                            }
+                        }
+                    }
+                    121 => {
+                        if let Ok(redid) = self.history.redo(&mut self.buffer) {
+                            if redid {
+                                self.line_index = LineIndex::rebuild(self.buffer.text());
+                                self.input.set_text(self.buffer.text());
+                                self.cursor.offset = self.cursor.offset.min(self.buffer.len());
+                                return true;
+                            }
+                        }
+                    }
+                    _ => {}
+                }
+            }
         }
         match self.focus.focused() {
             Some(1) => self.button.handle_event(event),
@@ -204,15 +302,26 @@ fn draw_canvas(framebuffer: &mut Framebuffer, ui: &UiState) {
     );
     draw_text(
         framebuffer,
-        &ui.input.text,
+        ui.buffer.text(),
         ui.input.bounds.x + 8,
         ui.input.bounds.y + 8,
         16,
         ui.theme.text,
     );
+    let (line, column) = ui.line_index.line_col(ui.cursor.offset);
+    let status = format!(
+        "Ln {}, Col {}  UTF-8  LF  {}",
+        line + 1,
+        column + 1,
+        if ui.history.undo_len() > 0 {
+            "Modified"
+        } else {
+            "Ready"
+        }
+    );
     draw_text(
         framebuffer,
-        "Ln 1, Col 1  UTF-8  LF  local model",
+        &status,
         12,
         height as i32 - 20,
         16,
