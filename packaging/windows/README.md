@@ -1,5 +1,9 @@
 # Windows packaging
 
-The release workflow currently produces a standalone executable and SHA-256
-checksum. Installer signing and distribution are not configured. Do not
-distribute this Phase 0 scaffold as a usable editor.
+The release workflow produces a standalone x86-64 executable and SHA-256
+checksum; it does not create an MSI or signed installer. Test on Windows
+before distribution, since this environment only cross-compiles the Windows
+target.
+
+Runtime checks: native window creation, text editing, file save, clipboard,
+DPI resize, close/recovery, and loopback-only local-model connection.

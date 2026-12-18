@@ -57,4 +57,7 @@
   safe-mode settings, bounded config parsing and fixed-argument process
   spawning, mutation tests for config/gitignore/JSON, and explicit threat,
   testing, and performance documentation.
+- Added Phase 13 release preparation: beta release process, checksum-producing
+  build scripts, Linux desktop metadata, Windows packaging notes, and Linux/
+  Windows CI/release workflow coverage.
 - Graphics, editing, and local AI features remain unimplemented.

@@ -166,6 +166,18 @@
 - **Stubbed:** crash report UI, recovery snapshot restoration, full fuzz
   harnesses for every parser, accessibility automation, and measured performance
   benchmarks remain future work.
-- **Next:** Phase 13 release documentation and packaging.
+- **Next:** completed release preparation.
+
+## Phase 13 — Release
+
+- **Works:** release/version process, Linux and Windows build scripts,
+  SHA-256 checksum generation, Linux desktop metadata, Windows packaging
+  notes, Linux/Windows CI and tag-triggered GitHub Release workflow, beta
+  changelog content, and a documented manual pre-release checklist.
+- **Stubbed:** runtime-validated Windows builds, install packages/signing,
+  screenshots, and final UI/editor usability remain outside the Phase 13
+  repository skeleton.
+- **Status:** `v0.0.1-beta` release preparation is complete; the beta tag
+  is created and pushed as the final release operation.
 
 This is still not a usable code editor or release-quality beta.

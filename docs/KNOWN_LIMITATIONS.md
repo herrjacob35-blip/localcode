@@ -42,6 +42,10 @@ Phase 12 provides crash-report and safe-mode foundations, but it does not yet
 automatically restore recovery snapshots, run full parser fuzz harnesses, or
 provide benchmark automation and accessibility UI automation.
 
+Phase 13 provides release metadata and standalone binaries, but Windows runtime
+validation, installer/signing, screenshots, and complete editor usability are
+not claimed. Beta artifacts should be marked development builds.
+
 Planned limitations for the first release include no macOS support, no terminal,
 limited original-font Unicode coverage, and no complex text shaping or
 right-to-left layout. The current X11 backend delivers raw keycodes rather than

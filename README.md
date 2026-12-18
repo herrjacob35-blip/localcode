@@ -35,6 +35,14 @@ planned, not present in this scaffold.
 The current window displays only a dark graphics-test canvas. Add screenshots
 here when the first usable editor build is available.
 
+## Beta release status
+
+Version `0.0.1-beta` is a development beta: native windowing, graphics, the
+original font, toolkit, editor buffer, filesystem primitives, syntax
+highlighting, JSON/networking, AI foundations, diff/VCS, LSP, and hardening
+are present as repository phases, but file/project editing UI and complete
+release usability remain outside this skeleton.
+
 ## License
 
 Licensed under Apache-2.0; see [LICENSE](LICENSE) and [NOTICE](NOTICE).

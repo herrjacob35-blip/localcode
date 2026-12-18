@@ -42,6 +42,8 @@ hunk application.
 LSP tests cover JSON-RPC encoding, capability parsing, and diagnostic ranges.
 Hardening tests cover panic-report path, bounded config parsing, safe-mode
 defaults, and mutation-style gitignore input.
+Release tests additionally run the license audit, strict formatting, clippy,
+Linux/Windows build checks, and X11 smoke where available.
 
 The full planned test suite includes buffer property tests, parser mutation
 tests, atomic-save/recovery/path-safety tests, a network policy test, and local
