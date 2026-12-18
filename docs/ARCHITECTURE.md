@@ -29,6 +29,9 @@ find-in-files. Directory and document UIs remain later phases.
 Phase 7 adds language detection and per-line lexer state. The highlighter
 returns bounded token spans and only carries state that can affect the next
 line, enabling later edit-triggered incremental re-highlighting.
+Phase 8 adds bounded JSON and loopback HTTP primitives. JSON parsing rejects
+oversized/deep input, HTTP requests enforce loopback policy and socket/body
+limits, and chunked/NDJSON/SSE parsing remains isolated from platform UI.
 
 ## Data flow planned for implementation
 

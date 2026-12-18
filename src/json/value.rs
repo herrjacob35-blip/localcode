@@ -1,14 +1,26 @@
 // SPDX-License-Identifier: Apache-2.0
-//! Value module for localcode.
+//! JSON value representation.
 
-/// Public scaffold for the value module.
-#[derive(Debug, Default)]
-pub struct Value;
+use std::collections::BTreeMap;
 
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn scaffold_is_constructible() {
-        let _ = super::Value;
+#[derive(Debug, Clone, PartialEq)]
+pub enum Value {
+    Null,
+    Bool(bool),
+    Number(f64),
+    String(String),
+    Array(Vec<Value>),
+    Object(BTreeMap<String, Value>),
+}
+
+impl Value {
+    pub fn object() -> Self {
+        Self::Object(BTreeMap::new())
+    }
+    pub fn get(&self, key: &str) -> Option<&Value> {
+        match self {
+            Self::Object(object) => object.get(key),
+            _ => None,
+        }
     }
 }

@@ -5,7 +5,9 @@ features communicate only with language models hosted on the user's own machine.
 It is currently in early development (version 0.0.1). The platform layer can
 open a native window and show a themed toolkit with the original bitmap font,
 an initial text-buffer core, and project-path handling on Linux/X11 and Windows.
-File/project editing and model integration are not implemented yet.
+File/project editing and model integration are not implemented yet. For local
+protocol testing, `cargo run --example mock_model_server` starts a loopback-only
+mock server on port 11434.
 
 ## Build
 

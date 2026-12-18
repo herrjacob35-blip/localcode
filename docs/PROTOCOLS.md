@@ -35,6 +35,17 @@ DPI and supports bounded `CF_UNICODETEXT` clipboard transfers. The native API
 surface is handwritten FFI; no Windows crate is used.
 The GDI presenter sends dirty rectangles from a top-down 32-bit `BI_RGB` DIB.
 
+## Ollama and OpenAI-compatible subset
+
+The Phase 8 HTTP client accepts loopback `http://` URLs and returns bounded
+header/body data. Request bodies are UTF-8 JSON. Response bodies may use
+`Content-Length`, close-delimited transfer, or chunked transfer encoding.
+NDJSON is parsed one bounded line at a time; SSE blank-line events carry
+optional `event` names and newline-joined `data` fields.
+
+The mock server listens only on `127.0.0.1:11434` and serves model-list,
+Ollama chat, OpenAI model-list, and OpenAI chat-completion-style responses.
+
 ## Other planned protocols
 
 - **Ollama:** local `/api/tags` model discovery and streaming `/api/chat`.

@@ -1,14 +1,21 @@
 // SPDX-License-Identifier: Apache-2.0
-//! Timeouts module for localcode.
+//! Socket and stream timeout settings.
 
-/// Public scaffold for the timeouts module.
-#[derive(Debug, Default)]
-pub struct Timeouts;
+use std::time::Duration;
 
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn scaffold_is_constructible() {
-        let _ = super::Timeouts;
+#[derive(Debug, Clone, Copy)]
+pub struct Timeouts {
+    pub connect: Duration,
+    pub read: Duration,
+    pub write: Duration,
+}
+
+impl Default for Timeouts {
+    fn default() -> Self {
+        Self {
+            connect: Duration::from_secs(5),
+            read: Duration::from_secs(30),
+            write: Duration::from_secs(5),
+        }
     }
 }

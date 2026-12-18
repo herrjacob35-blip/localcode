@@ -1,14 +1,23 @@
 // SPDX-License-Identifier: Apache-2.0
-//! Limits module for localcode.
+//! Bounded HTTP and stream limits.
 
-/// Public scaffold for the limits module.
-#[derive(Debug, Default)]
-pub struct Limits;
+pub const MAX_HEADER_BYTES: usize = 64 * 1024;
+pub const MAX_BODY_BYTES: usize = 16 * 1024 * 1024;
+pub const MAX_LINE_BYTES: usize = 256 * 1024;
 
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn scaffold_is_constructible() {
-        let _ = super::Limits;
+#[derive(Debug, Clone, Copy)]
+pub struct Limits {
+    pub header_bytes: usize,
+    pub body_bytes: usize,
+    pub line_bytes: usize,
+}
+
+impl Default for Limits {
+    fn default() -> Self {
+        Self {
+            header_bytes: MAX_HEADER_BYTES,
+            body_bytes: MAX_BODY_BYTES,
+            line_bytes: MAX_LINE_BYTES,
+        }
     }
 }

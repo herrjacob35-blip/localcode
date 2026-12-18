@@ -21,6 +21,11 @@ Phase 7 syntax highlighting is lexically bounded and not semantically complete:
 it does not parse embedded languages, perform full Markdown parsing, or cover
 every language-specific literal and edge case.
 
+Phase 8 networking is plain HTTP only: HTTPS/TLS, proxies, and remote hosts
+require future implementation or explicit opt-in policy work. Streaming is
+parsed into bounded protocol primitives but is not yet integrated into an AI
+session or cancellable UI.
+
 Planned limitations for the first release include no macOS support, no terminal,
 limited original-font Unicode coverage, and no complex text shaping or
 right-to-left layout. The current X11 backend delivers raw keycodes rather than

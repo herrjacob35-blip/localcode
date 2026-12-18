@@ -1,14 +1,11 @@
 // SPDX-License-Identifier: Apache-2.0
-//! Network Policy Tests module for localcode.
-
-/// Public scaffold for the network policy tests module.
-#[derive(Debug, Default)]
-pub struct NetworkPolicyTests;
-
 #[cfg(test)]
 mod tests {
     #[test]
-    fn scaffold_is_constructible() {
-        let _ = super::NetworkPolicyTests;
+    fn non_loopback_is_denied_by_default_and_explicit_opt_in() {
+        assert!(localcode::net::loopback::check_host("127.0.0.1", false).is_ok());
+        assert!(localcode::net::loopback::check_host("localhost", false).is_ok());
+        assert!(localcode::net::loopback::check_host("example.com", false).is_err());
+        assert!(localcode::net::loopback::check_host("example.com", true).is_ok());
     }
 }

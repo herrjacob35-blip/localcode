@@ -33,6 +33,8 @@ Filesystem tests cover atomic replacement, read-only targets, recovery snapshots
 project traversal normalization, and gitignore-style negation.
 Syntax tests cover language detection across all supported families and
 deterministic incremental state for Rust block comments.
+JSON/network tests cover parsing/writing/pointers, malformed/deep JSON,
+mutation fuzzing, loopback policy, chunked decoding, and a loopback HTTP socket.
 
 The full planned test suite includes buffer property tests, parser mutation
 tests, atomic-save/recovery/path-safety tests, a network policy test, and local

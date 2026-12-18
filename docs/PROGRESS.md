@@ -93,7 +93,7 @@
   persistence, quick-open UI, rename/delete confirmation, external-change
   reload/overwrite/compare actions, and background find-in-files threading
   remain future work.
-- **Next:** Phase 8 JSON and networking.
+- **Next:** Phase 7 incremental syntax highlighting.
 
 ## Phase 7 — Syntax highlighting
 
@@ -104,6 +104,18 @@
 - **Stubbed:** exact regex/token boundary behavior, Markdown nested constructs,
   embedded-language regions, and automatic redraw integration with the editor
   view remain future work.
-- **Next:** Phase 8 JSON parser and networking.
+- **Next:** Phase 8 JSON and networking.
+
+## Phase 8 — JSON and networking
+
+- **Works:** bounded JSON null/bool/number/string/array/object values, depth
+  and size limits, recursive-descent parsing, escaping writer, JSON Pointer
+  resolve, loopback-only host checks, HTTP URL parsing, HTTP/1.1 request
+  encoding and response reading, chunked transfer decoding, NDJSON and SSE
+  parsing, and a localhost mock Ollama/OpenAI-compatible server example.
+- **Stubbed:** HTTPS/TLS, DNS rebinding defenses beyond loopback policy,
+  multipart, proxy support, and full streaming socket integration into the
+  AI session remain future work.
+- **Next:** Phase 9 local AI backends and chat/completion actions.
 
 This is still not a usable code editor or release-quality beta.

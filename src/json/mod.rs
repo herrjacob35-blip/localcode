@@ -1,18 +1,11 @@
 // SPDX-License-Identifier: Apache-2.0
-//! Mod module for localcode.
+//! Dependency-free bounded JSON types and operations.
+
 pub mod parser;
 pub mod pointer;
 pub mod value;
 pub mod writer;
 
-/// Public scaffold for the json module.
-#[derive(Debug, Default)]
-pub struct Mod;
-
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn scaffold_is_constructible() {
-        let _ = super::Mod;
-    }
-}
+pub use parser::{parse, Parser};
+pub use value::Value;
+pub use writer::write;

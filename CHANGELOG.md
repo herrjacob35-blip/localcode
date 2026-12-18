@@ -37,4 +37,8 @@
 - Added Phase 7 syntax highlighting: extension/shebang language detection,
   per-line lexer state, incremental re-highlight storage, and lexers for Rust,
   Python, C/C++, JSON, TOML, YAML, Shell, Markdown, and plain text.
+- Added Phase 8 JSON/networking: bounded JSON values/parser/writer/pointer,
+  loopback-only host policy, HTTP URL parsing, HTTP/1.1 requests and bounded
+  responses, chunked transfer decoding, NDJSON/SSE parsing, and a local mock
+  Ollama/OpenAI-compatible server example.
 - Graphics, editing, and local AI features remain unimplemented.
