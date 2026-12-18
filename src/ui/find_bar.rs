@@ -1,14 +1,29 @@
 // SPDX-License-Identifier: Apache-2.0
-//! Find Bar module for localcode.
+//! Find-and-replace input state.
 
-/// Public scaffold for the find bar module.
-#[derive(Debug, Default)]
-pub struct FindBar;
+use crate::gfx::geometry::Rect;
 
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn scaffold_is_constructible() {
-        let _ = super::FindBar;
+#[derive(Debug, Clone)]
+pub struct FindBar {
+    pub bounds: Rect,
+    pub find: String,
+    pub replace: String,
+    pub case_sensitive: bool,
+    pub whole_word: bool,
+    pub regex: bool,
+    pub open: bool,
+}
+
+impl FindBar {
+    pub fn new(bounds: Rect) -> Self {
+        Self {
+            bounds,
+            find: String::new(),
+            replace: String::new(),
+            case_sensitive: false,
+            whole_word: false,
+            regex: false,
+            open: true,
+        }
     }
 }

@@ -17,4 +17,10 @@
   Latin-1 and box-drawing glyphs, nearest-neighbor scaling, metrics, fallback
   glyph, display-width helpers, and a 4096-entry glyph cache.
 - Startup now draws the "localcode" title with the original bitmap font.
+- Added the Phase 4 toolkit foundations: Widget contract, hit testing,
+  constraints and inset/split layout, dark/light/high-contrast themes,
+  cyclic focus, bounded scroll/scrollbar state, text/button/checkbox controls,
+  lists/tabs/dropdowns/trees/splits, menus/toolbars/status bars, dialogs,
+  notifications, find/command palette/settings states, and a native gallery
+  example.
 - Graphics, editing, and local AI features remain unimplemented.

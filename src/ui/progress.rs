@@ -1,14 +1,33 @@
 // SPDX-License-Identifier: Apache-2.0
-//! Progress module for localcode.
+//! Determinate and indeterminate progress state.
 
-/// Public scaffold for the progress module.
-#[derive(Debug, Default)]
-pub struct Progress;
+use crate::gfx::geometry::Rect;
 
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn scaffold_is_constructible() {
-        let _ = super::Progress;
+#[derive(Debug, Clone, Copy)]
+pub struct Progress {
+    pub bounds: Rect,
+    pub value: u32,
+    pub maximum: u32,
+    pub indeterminate: bool,
+}
+
+impl Progress {
+    pub const fn determinate(bounds: Rect, maximum: u32) -> Self {
+        Self {
+            bounds,
+            value: 0,
+            maximum,
+            indeterminate: false,
+        }
+    }
+    pub fn set(&mut self, value: u32) {
+        self.value = value.min(self.maximum);
+    }
+    pub fn fraction(&self) -> f32 {
+        if self.indeterminate || self.maximum == 0 {
+            0.0
+        } else {
+            self.value as f32 / self.maximum as f32
+        }
     }
 }

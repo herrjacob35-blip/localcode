@@ -1,14 +1,21 @@
 // SPDX-License-Identifier: Apache-2.0
-//! Settings View module for localcode.
+//! Settings page state.
 
-/// Public scaffold for the settings view module.
-#[derive(Debug, Default)]
-pub struct SettingsView;
+use crate::gfx::geometry::Rect;
 
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn scaffold_is_constructible() {
-        let _ = super::SettingsView;
+#[derive(Debug, Clone)]
+pub struct SettingsView {
+    pub bounds: Rect,
+    pub selected_section: usize,
+    pub sections: Vec<String>,
+}
+
+impl SettingsView {
+    pub fn new(sections: Vec<String>, bounds: Rect) -> Self {
+        Self {
+            bounds,
+            selected_section: 0,
+            sections,
+        }
     }
 }

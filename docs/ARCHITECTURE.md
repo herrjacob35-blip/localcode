@@ -14,7 +14,10 @@ native window interface and event processing. Phase 2 adds a bounded RGBA
 software surface, clipping/painter primitives, image compositing, damage
 tracking, and native presentation. Phase 3 adds an original bitmap font,
 glyph cache, metrics, and display-width policy. Widgets and editing remain
-later phases.
+later phases. Phase 4 adds bounded toolkit state and the Widget/UiEvent
+contract for focus, hit testing, layout, scrolling, controls, overlays, and
+application panels. Widgets remain data/state components until the editor
+view phase adds direct text-buffer rendering.
 
 ## Data flow planned for implementation
 

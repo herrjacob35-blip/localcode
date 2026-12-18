@@ -1,8 +1,8 @@
 # Known Limitations
 
 This repository is early development. It can show a simple software-rendered
-canvas in a native Linux/X11 or Windows window, but it does not yet provide
-widgets, editing, file/project operations, syntax highlighting, a network
+canvas in a native Linux/X11 or Windows window, but its toolkit state is not
+yet connected to an editor, file/project operations, syntax highlighting, a network
 client, or an AI assistant. No release binary is available.
 
 The original bitmap font currently covers ASCII, selected Latin-1, common

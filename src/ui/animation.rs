@@ -1,14 +1,31 @@
 // SPDX-License-Identifier: Apache-2.0
-//! Animation module for localcode.
+//! Small frame-based UI animation state.
 
-/// Public scaffold for the animation module.
-#[derive(Debug, Default)]
-pub struct Animation;
+use std::time::{Duration, Instant};
 
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn scaffold_is_constructible() {
-        let _ = super::Animation;
+#[derive(Debug)]
+pub struct Animation {
+    started: Instant,
+    duration: Duration,
+}
+
+impl Animation {
+    pub fn new(duration: Duration) -> Self {
+        Self {
+            started: Instant::now(),
+            duration,
+        }
+    }
+    pub fn progress(&self) -> f32 {
+        if self.duration.is_zero() {
+            return 1.0;
+        }
+        (self.started.elapsed().as_secs_f32() / self.duration.as_secs_f32()).clamp(0.0, 1.0)
+    }
+    pub fn is_finished(&self) -> bool {
+        self.progress() >= 1.0
+    }
+    pub fn restart(&mut self) {
+        self.started = Instant::now();
     }
 }

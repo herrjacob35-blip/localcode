@@ -1,14 +1,24 @@
 // SPDX-License-Identifier: Apache-2.0
-//! Menubar module for localcode.
+//! Horizontal application menu bar.
 
-/// Public scaffold for the menubar module.
-#[derive(Debug, Default)]
-pub struct Menubar;
+use crate::gfx::geometry::Rect;
 
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn scaffold_is_constructible() {
-        let _ = super::Menubar;
+use super::menu::Menu;
+
+#[derive(Debug, Clone, Default)]
+pub struct Menubar {
+    pub menus: Vec<(String, Menu)>,
+    pub selected: Option<usize>,
+    pub bounds: Rect,
+}
+
+impl Menubar {
+    pub fn new(menus: Vec<(String, Menu)>, bounds: Rect) -> Self {
+        let selected = if menus.is_empty() { None } else { Some(0) };
+        Self {
+            menus,
+            selected,
+            bounds,
+        }
     }
 }

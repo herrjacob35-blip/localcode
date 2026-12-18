@@ -1,14 +1,23 @@
 // SPDX-License-Identifier: Apache-2.0
-//! Notification module for localcode.
+//! Non-blocking toast notification.
 
-/// Public scaffold for the notification module.
-#[derive(Debug, Default)]
-pub struct Notification;
+use crate::gfx::geometry::Rect;
 
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn scaffold_is_constructible() {
-        let _ = super::Notification;
+#[derive(Debug, Clone)]
+pub struct Notification {
+    pub title: String,
+    pub message: String,
+    pub bounds: Rect,
+    pub dismissible: bool,
+}
+
+impl Notification {
+    pub fn new(title: impl Into<String>, message: impl Into<String>, bounds: Rect) -> Self {
+        Self {
+            title: title.into(),
+            message: message.into(),
+            bounds,
+            dismissible: true,
+        }
     }
 }

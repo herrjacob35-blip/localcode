@@ -24,6 +24,10 @@ presentation can be smoke-tested without changing normal test behavior by
 setting `LOCALCODE_TEST_X11=1` and running
 `cargo test --lib x11_clipboard_and_framebuffer_smoke_if_explicitly_enabled`.
 
+With an X11 display, run `cargo run --example widget_gallery` to open the
+native toolkit gallery. Layout tests cover split/inset layout, focus cycling,
+scroll clamping, text input, and checkbox state.
+
 The full planned test suite includes buffer property tests, parser mutation
 tests, atomic-save/recovery/path-safety tests, a network policy test, and local
 mock-server tests. Most are scaffolds and do not yet validate product behavior.

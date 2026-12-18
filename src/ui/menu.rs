@@ -1,14 +1,22 @@
 // SPDX-License-Identifier: Apache-2.0
-//! Menu module for localcode.
+//! Menu item collection.
 
-/// Public scaffold for the menu module.
-#[derive(Debug, Default)]
-pub struct Menu;
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct MenuItem {
+    pub label: String,
+    pub command: String,
+    pub enabled: bool,
+}
 
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn scaffold_is_constructible() {
-        let _ = super::Menu;
+#[derive(Debug, Clone, Default)]
+pub struct Menu {
+    pub items: Vec<MenuItem>,
+    pub selected: Option<usize>,
+}
+
+impl Menu {
+    pub fn new(items: Vec<MenuItem>) -> Self {
+        let selected = if items.is_empty() { None } else { Some(0) };
+        Self { items, selected }
     }
 }

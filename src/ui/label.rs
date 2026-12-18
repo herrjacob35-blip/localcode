@@ -1,14 +1,38 @@
 // SPDX-License-Identifier: Apache-2.0
-//! Label module for localcode.
+//! Static text label.
 
-/// Public scaffold for the label module.
-#[derive(Debug, Default)]
-pub struct Label;
+use crate::gfx::geometry::Rect;
 
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn scaffold_is_constructible() {
-        let _ = super::Label;
+use super::widget::{UiEvent, Widget, WidgetId};
+
+#[derive(Debug, Clone)]
+pub struct Label {
+    pub id: WidgetId,
+    pub text: String,
+    pub bounds: Rect,
+}
+
+impl Label {
+    pub fn new(id: WidgetId, text: impl Into<String>, bounds: Rect) -> Self {
+        Self {
+            id,
+            text: text.into(),
+            bounds,
+        }
+    }
+}
+
+impl Widget for Label {
+    fn id(&self) -> WidgetId {
+        self.id
+    }
+    fn bounds(&self) -> Rect {
+        self.bounds
+    }
+    fn set_bounds(&mut self, bounds: Rect) {
+        self.bounds = bounds;
+    }
+    fn handle_event(&mut self, _event: UiEvent) -> bool {
+        false
     }
 }

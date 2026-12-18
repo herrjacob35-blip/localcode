@@ -32,14 +32,7 @@ pub mod tooltip;
 pub mod tree_view;
 pub mod widget;
 
-/// Public scaffold for the ui module.
-#[derive(Debug, Default)]
-pub struct Mod;
-
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn scaffold_is_constructible() {
-        let _ = super::Mod;
-    }
-}
+pub use focus::FocusManager;
+pub use layout::{Axis, Constraints, Insets};
+pub use theme::Theme;
+pub use widget::{UiEvent, Widget, WidgetId};

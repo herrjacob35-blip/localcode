@@ -1,14 +1,16 @@
 // SPDX-License-Identifier: Apache-2.0
-//! Toolbar module for localcode.
+//! Horizontal toolbar of command identifiers.
 
-/// Public scaffold for the toolbar module.
-#[derive(Debug, Default)]
-pub struct Toolbar;
+use crate::gfx::geometry::Rect;
 
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn scaffold_is_constructible() {
-        let _ = super::Toolbar;
+#[derive(Debug, Clone, Default)]
+pub struct Toolbar {
+    pub commands: Vec<String>,
+    pub bounds: Rect,
+}
+
+impl Toolbar {
+    pub fn new(commands: Vec<String>, bounds: Rect) -> Self {
+        Self { commands, bounds }
     }
 }

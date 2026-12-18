@@ -46,7 +46,24 @@
 - **Stubbed:** complex text shaping, ligatures, grapheme clusters, right-to-left
   layout, international keyboard input, and the complete Unicode font remain
   outside the 0.0.1 font implementation.
-- **Next:** Phase 4 Widget trait, layout, theme, focus, scrolling, and the UI
-  toolkit widgets plus widget_gallery.
+- **Next:** Phase 5 editor core.
+
+## Phase 4 — UI toolkit
+
+- **Works:** Widget and UiEvent contracts, hit testing, inset/split/constraints
+  layout, three semantic themes, keyboard focus cycling, bounded scrolling and
+  thumb layout, labels, buttons, checkboxes, text inputs and text areas,
+  dropdowns, lists, tabs, split panes, trees, menus, context menus, menubars,
+  toolbars, status bars, tooltips, notifications, progress, dialogs, file
+  dialogs, find bars, command palette, settings view, animation state, and a
+  native widget gallery example. Startup renders a themed button, checkbox,
+  text input, title bar, and status bar and accepts Tab, text, button, and
+  checkbox keyboard/mouse events.
+- **Stubbed:** widgets do not yet have the full editor interaction model,
+  native accessibility, drag-and-drop, or all advanced rendering states.
+  Keyboard text input depends on the platform UTF-16 path and X11 keymap
+  translation remains incomplete.
+- **Next:** Phase 5 buffer, line index, cursors, selections, history, search,
+  replace, keymap, indentation, brackets, comments, folding, view, and gutter.
 
 This is still not a usable code editor or release-quality beta.

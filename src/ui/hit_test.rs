@@ -1,14 +1,18 @@
 // SPDX-License-Identifier: Apache-2.0
-//! Hit Test module for localcode.
+//! Point hit testing.
 
-/// Public scaffold for the hit test module.
-#[derive(Debug, Default)]
-pub struct HitTest;
+use crate::gfx::geometry::Rect;
 
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn scaffold_is_constructible() {
-        let _ = super::HitTest;
+/// Returns whether a point is inside a rectangle.
+pub fn contains(rect: Rect, x: i32, y: i32) -> bool {
+    if rect.is_empty() {
+        false
+    } else {
+        let right = i64::from(rect.x).saturating_add(i64::from(rect.width));
+        let bottom = i64::from(rect.y).saturating_add(i64::from(rect.height));
+        i64::from(x) >= i64::from(rect.x)
+            && i64::from(x) < right
+            && i64::from(y) >= i64::from(rect.y)
+            && i64::from(y) < bottom
     }
 }
