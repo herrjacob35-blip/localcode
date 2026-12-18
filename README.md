@@ -3,8 +3,8 @@
 localcode is an open-source desktop code editor planned around one principle: AI
 features communicate only with language models hosted on the user's own machine.
 It is currently in early development (version 0.0.1). The platform layer can
-open a blank native window on Linux/X11 and Windows; editing and model
-integration are not implemented yet.
+open a native window and show a software-rendered canvas on Linux/X11 and
+Windows; editing and model integration are not implemented yet.
 
 ## Build
 
@@ -29,8 +29,8 @@ planned, not present in this scaffold.
 
 ## Screenshots
 
-The current native window is blank. Add screenshots here when the first usable
-editor build is available.
+The current window displays only a dark graphics-test canvas. Add screenshots
+here when the first usable editor build is available.
 
 ## License
 

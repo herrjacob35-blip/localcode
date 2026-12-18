@@ -23,6 +23,24 @@ pub struct SetupInfo {
     pub width_millimeters: u16,
     /// Screen height in millimeters, when known.
     pub height_millimeters: u16,
+    /// Largest ordinary X11 request size, in four-byte units.
+    pub max_request_units: u16,
+    /// Image byte order: 0 is least-significant first, 1 most-significant first.
+    pub image_byte_order: u8,
+    /// Root drawable depth.
+    pub root_depth: u8,
+    /// Root visual class; only TrueColor is currently supported for presentation.
+    pub visual_class: u8,
+    /// Red component mask in the root visual.
+    pub red_mask: u32,
+    /// Green component mask in the root visual.
+    pub green_mask: u32,
+    /// Blue component mask in the root visual.
+    pub blue_mask: u32,
+    /// Bits per pixel for the root depth's ZPixmap format.
+    pub bits_per_pixel: u8,
+    /// ZPixmap scanline alignment in bits.
+    pub scanline_pad: u8,
 }
 
 /// Performs the X11 client setup handshake using the supplied authorization.
@@ -63,7 +81,7 @@ pub fn setup(stream: &mut UnixStream, authorization: Option<(&[u8], &[u8])>) -> 
             "the X11 server rejected the connection: {reason}"
         )));
     }
-    parse_setup(&header, &body)
+    parse_setup(&body)
 }
 
 /// Sends one already encoded X11 request.
@@ -101,7 +119,7 @@ pub fn intern_atom(stream: &mut UnixStream, name: &str) -> Result<u32> {
     ]))
 }
 
-fn parse_setup(header: &[u8; 8], body: &[u8]) -> Result<SetupInfo> {
+fn parse_setup(body: &[u8]) -> Result<SetupInfo> {
     if body.len() < 32 {
         return Err(Error::new("the X11 setup reply is too short"));
     }
@@ -117,7 +135,58 @@ fn parse_setup(header: &[u8; 8], body: &[u8]) -> Result<SetupInfo> {
     let screen = body
         .get(screen_offset..screen_offset + 40)
         .ok_or_else(|| Error::new("the X11 screen description is incomplete"))?;
-    let _ = header;
+    let root_visual = read_u32(screen, 32)?;
+    let root_depth = screen[38];
+    let format_offset = 32 + ((vendor_len + 3) & !3);
+    let mut format = None;
+    for index in 0..format_count {
+        let offset = format_offset + index * 8;
+        if body.get(offset).copied() == Some(root_depth) {
+            let candidate = body
+                .get(offset..offset + 8)
+                .ok_or_else(|| Error::new("the X11 pixmap format is incomplete"))?;
+            format = Some((candidate[1], candidate[2]));
+            break;
+        }
+    }
+    let (bits_per_pixel, scanline_pad) =
+        format.ok_or_else(|| Error::new("the X11 root image format is unsupported"))?;
+    let depth_count = usize::from(screen[39]);
+    let mut depth_offset = screen_offset + 40;
+    let mut visual_masks = None;
+    for _ in 0..depth_count {
+        let depth = body
+            .get(depth_offset..depth_offset + 8)
+            .ok_or_else(|| Error::new("the X11 depth description is incomplete"))?;
+        let visual_count = usize::from(read_u16(depth, 2)?);
+        let visual_start = depth_offset + 8;
+        let visual_end =
+            visual_start
+                .checked_add(visual_count.checked_mul(24).ok_or_else(|| {
+                    Error::new("the X11 visual description exceeds the size limit")
+                })?)
+                .ok_or_else(|| Error::new("the X11 visual description exceeds the size limit"))?;
+        let visuals = body
+            .get(visual_start..visual_end)
+            .ok_or_else(|| Error::new("the X11 visual description is incomplete"))?;
+        if depth[0] == root_depth {
+            let (visuals, _) = visuals.as_chunks::<24>();
+            for visual in visuals {
+                if read_u32(visual, 0)? == root_visual {
+                    visual_masks = Some((
+                        visual[4],
+                        read_u32(visual, 8)?,
+                        read_u32(visual, 12)?,
+                        read_u32(visual, 16)?,
+                    ));
+                    break;
+                }
+            }
+        }
+        depth_offset = visual_end;
+    }
+    let (visual_class, red_mask, green_mask, blue_mask) =
+        visual_masks.ok_or_else(|| Error::new("the X11 root visual was not described"))?;
     Ok(SetupInfo {
         root_window: read_u32(screen, 0)?,
         resource_id_base,
@@ -126,6 +195,15 @@ fn parse_setup(header: &[u8; 8], body: &[u8]) -> Result<SetupInfo> {
         height_pixels: read_u16(screen, 22)?,
         width_millimeters: read_u16(screen, 24)?,
         height_millimeters: read_u16(screen, 26)?,
+        max_request_units: read_u16(body, 18)?,
+        image_byte_order: body[22],
+        root_depth,
+        visual_class,
+        red_mask,
+        green_mask,
+        blue_mask,
+        bits_per_pixel,
+        scanline_pad,
     })
 }
 
@@ -158,18 +236,36 @@ mod tests {
 
     #[test]
     fn parses_root_screen_details() {
-        let mut body = vec![0; 32 + 40];
+        let mut body = vec![0; 32 + 8 + 40 + 8 + 24];
         body[4..8].copy_from_slice(&0x200000_u32.to_le_bytes());
         body[8..12].copy_from_slice(&0x1fffff_u32.to_le_bytes());
+        body[18..20].copy_from_slice(&65535_u16.to_le_bytes());
         body[20] = 1;
-        let screen = &mut body[32..72];
+        body[21] = 1;
+        body[22] = 0;
+        body[32] = 24;
+        body[33] = 32;
+        body[34] = 32;
+        let screen = &mut body[40..80];
         screen[0..4].copy_from_slice(&0x42_u32.to_le_bytes());
         screen[20..22].copy_from_slice(&1920_u16.to_le_bytes());
         screen[22..24].copy_from_slice(&1080_u16.to_le_bytes());
         screen[24..26].copy_from_slice(&510_u16.to_le_bytes());
         screen[26..28].copy_from_slice(&287_u16.to_le_bytes());
+        screen[32..36].copy_from_slice(&0x22_u32.to_le_bytes());
+        screen[38] = 24;
+        screen[39] = 1;
+        body[80] = 24;
+        body[82..84].copy_from_slice(&1_u16.to_le_bytes());
+        body[88..92].copy_from_slice(&0x22_u32.to_le_bytes());
+        body[92] = 4;
+        body[93] = 8;
+        body[94..96].copy_from_slice(&256_u16.to_le_bytes());
+        body[96..100].copy_from_slice(&0x00ff0000_u32.to_le_bytes());
+        body[100..104].copy_from_slice(&0x0000ff00_u32.to_le_bytes());
+        body[104..108].copy_from_slice(&0x000000ff_u32.to_le_bytes());
         assert_eq!(
-            parse_setup(&[1, 0, 11, 0, 0, 0, 0, 0], &body).expect("valid setup"),
+            parse_setup(&body).expect("valid setup"),
             SetupInfo {
                 root_window: 0x42,
                 resource_id_base: 0x200000,
@@ -178,6 +274,15 @@ mod tests {
                 height_pixels: 1080,
                 width_millimeters: 510,
                 height_millimeters: 287,
+                max_request_units: 65535,
+                image_byte_order: 0,
+                root_depth: 24,
+                visual_class: 4,
+                red_mask: 0x00ff0000,
+                green_mask: 0x0000ff00,
+                blue_mask: 0x000000ff,
+                bits_per_pixel: 32,
+                scanline_pad: 32,
             }
         );
     }
@@ -191,17 +296,34 @@ mod tests {
             assert_eq!(&request[..6], &[b'l', 0, 11, 0, 0, 0]);
             assert_eq!(&request[6..], &[0; 6]);
 
-            let mut body = vec![0; 72];
+            let mut body = vec![0; 112];
             body[4..8].copy_from_slice(&0x200000_u32.to_le_bytes());
             body[8..12].copy_from_slice(&0x1fffff_u32.to_le_bytes());
+            body[18..20].copy_from_slice(&65535_u16.to_le_bytes());
             body[20] = 1;
-            body[32..36].copy_from_slice(&0x42_u32.to_le_bytes());
-            body[52..54].copy_from_slice(&1920_u16.to_le_bytes());
-            body[54..56].copy_from_slice(&1080_u16.to_le_bytes());
-            body[56..58].copy_from_slice(&510_u16.to_le_bytes());
-            body[58..60].copy_from_slice(&287_u16.to_le_bytes());
+            body[21] = 1;
+            body[32] = 24;
+            body[33] = 32;
+            body[34] = 32;
+            body[40..44].copy_from_slice(&0x42_u32.to_le_bytes());
+            body[60..62].copy_from_slice(&1920_u16.to_le_bytes());
+            body[62..64].copy_from_slice(&1080_u16.to_le_bytes());
+            body[64..66].copy_from_slice(&510_u16.to_le_bytes());
+            body[66..68].copy_from_slice(&287_u16.to_le_bytes());
+            body[72..76].copy_from_slice(&0x22_u32.to_le_bytes());
+            body[78] = 24;
+            body[79] = 1;
+            body[80] = 24;
+            body[82..84].copy_from_slice(&1_u16.to_le_bytes());
+            body[88..92].copy_from_slice(&0x22_u32.to_le_bytes());
+            body[92] = 4;
+            body[93] = 8;
+            body[94..96].copy_from_slice(&256_u16.to_le_bytes());
+            body[96..100].copy_from_slice(&0x00ff0000_u32.to_le_bytes());
+            body[100..104].copy_from_slice(&0x0000ff00_u32.to_le_bytes());
+            body[104..108].copy_from_slice(&0x000000ff_u32.to_le_bytes());
             server
-                .write_all(&[1, 0, 11, 0, 0, 0, 18, 0])
+                .write_all(&[1, 0, 11, 0, 0, 0, 28, 0])
                 .expect("setup response header");
             server.write_all(&body).expect("setup response body");
         });

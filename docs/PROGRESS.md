@@ -19,9 +19,21 @@
   native window and blocks for events instead of exiting.
 - **Stubbed:** X11 keycodes are not translated to symbols/text; cursor-shape
   changes, XRandR monitor/DPI changes, clipboard payloads above 16 KiB, and
-  runtime validation on Windows remain outstanding. The new window is blank
-  until the graphics and UI phases.
-- **Next:** Phase 2 framebuffer, painter, clipping, damage tracking, and native
-  presentation.
+  runtime validation on Windows remain outstanding.
+
+## Phase 2 — Graphics
+
+- **Works:** bounded RGBA framebuffer with checked allocation and resize;
+  clipped painter, straight-alpha compositing, image blitting, and damage
+  tracking with coalescing and a fragmentation cap. Linux presents dirty
+  rectangles using the X11 root TrueColor format and bounded PutImage strips;
+  Windows uses top-down 32-bit GDI DIB transfers. Startup now draws a simple
+  canvas and repaints after resize or expose.
+- **Stubbed:** font rasterization, text drawing, icons, and widgets are future
+  phases. X11 presentation currently supports TrueColor visuals and common
+  16/24/32-bit pixel formats; Windows has been cross-compiled but not runtime
+  tested. No rendering performance measurements have been recorded.
+- **Next:** Phase 3 original font data, rasterizer, glyph cache, and display
+  width handling.
 
 This is still not a usable code editor or release-quality beta.

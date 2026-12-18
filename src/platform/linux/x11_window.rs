@@ -8,6 +8,8 @@ use std::path::PathBuf;
 use std::time::{Duration, Instant};
 
 use crate::error::{Error, Result};
+use crate::gfx::framebuffer::Framebuffer;
+use crate::gfx::geometry::Rect;
 use crate::platform::dpi::DpiScale;
 use crate::platform::event::PlatformEvent;
 use crate::platform::{Window, WindowConfig};
@@ -16,6 +18,7 @@ use super::x11_atoms;
 use super::x11_auth;
 use super::x11_clipboard::X11Clipboard;
 use super::x11_input;
+use super::x11_present;
 use super::x11_wire::{self, SetupInfo};
 
 const WM_NAME: u32 = 39;
@@ -30,6 +33,8 @@ const CLIPBOARD_TIMEOUT: Duration = Duration::from_secs(2);
 pub struct X11Window {
     stream: UnixStream,
     window_id: u32,
+    gc_id: u32,
+    setup: SetupInfo,
     wm_protocols_atom: u32,
     wm_delete_atom: u32,
     clipboard: X11Clipboard,
@@ -78,7 +83,8 @@ impl X11Window {
                 .as_ref()
                 .map(|(name, data)| (name.as_slice(), data.as_slice())),
         )?;
-        let resource_id = allocate_resource_id(setup)?;
+        let resource_id = allocate_resource_id(setup, 0)?;
+        let gc_id = allocate_resource_id(setup, 1)?;
         let wm_protocols_atom = x11_wire::intern_atom(&mut stream, "WM_PROTOCOLS")?;
         let wm_delete_atom = x11_wire::intern_atom(&mut stream, "WM_DELETE_WINDOW")?;
         let clipboard = X11Clipboard::new(&mut stream)?;
@@ -86,6 +92,8 @@ impl X11Window {
         let mut window = Self {
             stream,
             window_id: resource_id,
+            gc_id,
+            setup,
             wm_protocols_atom,
             wm_delete_atom,
             clipboard,
@@ -98,6 +106,7 @@ impl X11Window {
             closed: false,
         };
         window.create_window(setup.root_window, config.width, config.height)?;
+        x11_present::create_gc(&mut window.stream, gc_id, setup.root_window)?;
         window.set_title(&config.title)?;
         window.set_window_protocol()?;
         window.map()?;
@@ -272,6 +281,17 @@ impl Window for X11Window {
         self.dpi.factor()
     }
 
+    fn present(&mut self, framebuffer: &Framebuffer, damage: &[Rect]) -> Result<()> {
+        x11_present::present(
+            &mut self.stream,
+            self.window_id,
+            self.gc_id,
+            self.setup,
+            framebuffer,
+            damage,
+        )
+    }
+
     fn set_clipboard_text(&mut self, text: &str) -> Result<()> {
         self.clipboard
             .set_text(&mut self.stream, self.window_id, text)
@@ -327,12 +347,19 @@ fn display_socket_number(display: &str) -> Result<&str> {
     Ok(number)
 }
 
-fn allocate_resource_id(setup: SetupInfo) -> Result<u32> {
-    let first_available_bit = setup.resource_id_mask & setup.resource_id_mask.wrapping_neg();
-    if first_available_bit == 0 || first_available_bit & setup.resource_id_base != 0 {
-        return Err(Error::new("the X11 server provided no window resource IDs"));
+fn allocate_resource_id(setup: SetupInfo, ordinal: u32) -> Result<u32> {
+    let mut available = setup.resource_id_mask;
+    for index in 0..=ordinal {
+        if available == 0 {
+            return Err(Error::new("the X11 server provided too few resource IDs"));
+        }
+        let bit = 1_u32 << available.trailing_zeros();
+        if index == ordinal {
+            return Ok(setup.resource_id_base | bit);
+        }
+        available &= !bit;
     }
-    Ok(setup.resource_id_base | first_available_bit)
+    Err(Error::new("the X11 server provided too few resource IDs"))
 }
 
 fn estimate_dpi(setup: SetupInfo) -> DpiScale {
@@ -346,46 +373,5 @@ fn estimate_dpi(setup: SetupInfo) -> DpiScale {
 }
 
 #[cfg(test)]
-mod tests {
-    use super::{allocate_resource_id, display_socket_number, estimate_dpi, X11Window};
-    use crate::platform::dpi::DpiScale;
-    use crate::platform::linux::x11_wire::SetupInfo;
-    use crate::platform::{Window, WindowConfig};
-
-    #[test]
-    fn accepts_local_display_forms_only() {
-        assert_eq!(display_socket_number(":2.0").expect("local display"), "2");
-        assert_eq!(display_socket_number("unix:3").expect("local display"), "3");
-        assert!(display_socket_number("remote:0").is_err());
-    }
-
-    #[test]
-    fn selects_resource_and_estimates_display_scale() {
-        let setup = SetupInfo {
-            root_window: 1,
-            resource_id_base: 0x200000,
-            resource_id_mask: 0x1fffff,
-            width_pixels: 1920,
-            height_pixels: 1080,
-            width_millimeters: 510,
-            height_millimeters: 287,
-        };
-        assert_eq!(allocate_resource_id(setup).expect("resource id"), 0x200001);
-        assert_eq!(estimate_dpi(setup), DpiScale::from_dpi(96));
-    }
-
-    #[test]
-    fn x11_clipboard_roundtrip_if_explicitly_enabled() {
-        if std::env::var_os("LOCALCODE_TEST_X11").is_none() {
-            return;
-        }
-        let mut window = X11Window::open(WindowConfig::default()).expect("open test X11 window");
-        window
-            .set_clipboard_text("localcode clipboard test")
-            .expect("take X11 clipboard ownership");
-        assert_eq!(
-            window.clipboard_text().expect("read X11 clipboard"),
-            Some("localcode clipboard test".to_owned())
-        );
-    }
-}
+#[path = "x11_window_tests.rs"]
+mod tests;

@@ -1,7 +1,7 @@
 # Platform and service protocol notes
 
 This document records the deliberately small protocol subsets used by
-localcode. Only the platform section below is implemented in Phase 1. Ollama,
+localcode. Only the platform section below is implemented through Phase 2. Ollama,
 OpenAI-compatible APIs, and LSP are planned; no model/network client exists yet.
 
 ## Linux X11 subset
@@ -20,6 +20,12 @@ up to 16,000 UTF-8 bytes. Larger transfers using the ICCCM `INCR` mechanism
 are not implemented. DPI is estimated from the default screen's physical
 dimensions and does not track monitor changes.
 
+Presentation reads the root visual, pixmap format, image byte order, and
+maximum request length from the setup reply. Only TrueColor visuals with
+16/24/32 bits per pixel and contiguous non-overlapping RGB masks are accepted.
+Dirty regions are encoded as ZPixmap `PutImage` requests split to the server's
+request-size limit; unsupported visual formats return an error.
+
 ## Windows subset
 
 The Win32 backend registers a window class, creates/shows a top-level
@@ -27,6 +33,7 @@ The Win32 backend registers a window class, creates/shows a top-level
 UTF-16 text-unit, mouse, resize, paint, and close events. It reads per-window
 DPI and supports bounded `CF_UNICODETEXT` clipboard transfers. The native API
 surface is handwritten FFI; no Windows crate is used.
+The GDI presenter sends dirty rectangles from a top-down 32-bit `BI_RGB` DIB.
 
 ## Other planned protocols
 

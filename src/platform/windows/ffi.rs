@@ -91,6 +91,44 @@ pub struct Rect {
     pub bottom: i32,
 }
 
+/// Win32 DIB metadata header.
+#[repr(C)]
+#[derive(Clone, Copy, Default)]
+pub struct BitmapInfoHeader {
+    /// Header size in bytes.
+    pub size: u32,
+    /// Bitmap width.
+    pub width: i32,
+    /// Bitmap height; negative values describe top-down pixels.
+    pub height: i32,
+    /// Number of color planes.
+    pub planes: u16,
+    /// Bits per pixel.
+    pub bit_count: u16,
+    /// Compression mode.
+    pub compression: u32,
+    /// Image data size in bytes.
+    pub size_image: u32,
+    /// Horizontal pixels per meter.
+    pub x_pixels_per_meter: i32,
+    /// Vertical pixels per meter.
+    pub y_pixels_per_meter: i32,
+    /// Number of used palette colors.
+    pub colors_used: u32,
+    /// Number of important palette colors.
+    pub colors_important: u32,
+}
+
+/// Win32 bitmap metadata record.
+#[repr(C)]
+#[derive(Clone, Copy, Default)]
+pub struct BitmapInfo {
+    /// Header describing the image.
+    pub header: BitmapInfoHeader,
+    /// Placeholder palette entry required by the native structure layout.
+    pub colors: [u32; 1],
+}
+
 #[link(name = "user32")]
 unsafe extern "system" {
     /// Registers a native window class.
@@ -140,6 +178,10 @@ unsafe extern "system" {
     pub fn GetClientRect(hwnd: Hwnd, rect: *mut Rect) -> i32;
     /// Returns effective DPI for a window.
     pub fn GetDpiForWindow(hwnd: Hwnd) -> u32;
+    /// Gets a device context for the window's client area.
+    pub fn GetDC(hwnd: Hwnd) -> Handle;
+    /// Releases a device context returned by GetDC.
+    pub fn ReleaseDC(hwnd: Hwnd, dc: Handle) -> i32;
     /// Enables system DPI awareness for the current process.
     pub fn SetProcessDPIAware() -> i32;
     /// Opens the system clipboard for the calling window.
@@ -152,6 +194,25 @@ unsafe extern "system" {
     pub fn SetClipboardData(format: u32, memory: Handle) -> Handle;
     /// Retrieves a data handle from the open clipboard.
     pub fn GetClipboardData(format: u32) -> Handle;
+}
+
+#[link(name = "gdi32")]
+unsafe extern "system" {
+    /// Copies a top-down DIB image to a device context.
+    pub fn SetDIBitsToDevice(
+        dc: Handle,
+        x_dest: i32,
+        y_dest: i32,
+        width: u32,
+        height: u32,
+        x_source: i32,
+        y_source: i32,
+        start_scan: u32,
+        scan_lines: u32,
+        bits: *const c_void,
+        bitmap_info: *const BitmapInfo,
+        color_use: u32,
+    ) -> i32;
 }
 
 #[link(name = "kernel32")]

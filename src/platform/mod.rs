@@ -15,6 +15,8 @@ pub mod windows;
 use std::time::Duration;
 
 use crate::error::{Error, Result};
+use crate::gfx::framebuffer::Framebuffer;
+use crate::gfx::geometry::Rect;
 
 pub use event::PlatformEvent;
 
@@ -52,6 +54,9 @@ pub trait Window {
 
     /// Returns the display scale associated with this window.
     fn scale_factor(&self) -> f32;
+
+    /// Presents changed framebuffer regions to the native window.
+    fn present(&mut self, framebuffer: &Framebuffer, damage: &[Rect]) -> Result<()>;
 
     /// Copies plain text to the system clipboard.
     fn set_clipboard_text(&mut self, text: &str) -> Result<()>;

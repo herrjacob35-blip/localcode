@@ -9,4 +9,8 @@
 - Added the initial native platform layer: Linux/X11 and Win32 windows,
   event/message pumping, resize/input/close events, DPI scale, and plain-text
   clipboard support.
+- Added a bounded RGBA framebuffer, clipped software painter, alpha compositing,
+  image blitting, and coalescing dirty-region tracking.
+- Added native damage presentation using X11 ZPixmap/PutImage and Win32 GDI,
+  including a rendered canvas on startup and redraw after resize/expose.
 - Graphics, editing, and local AI features remain unimplemented.

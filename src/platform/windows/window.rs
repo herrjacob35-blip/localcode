@@ -9,6 +9,8 @@ use std::sync::{Mutex, OnceLock};
 use std::time::Duration;
 
 use crate::error::{Error, Result};
+use crate::gfx::framebuffer::Framebuffer;
+use crate::gfx::geometry::Rect;
 use crate::platform::event::PlatformEvent;
 use crate::platform::{Window, WindowConfig};
 
@@ -123,10 +125,23 @@ impl WindowsWindow {
                 ffi::UpdateWindow(hwnd);
             }
         }
+        let mut client = ffi::Rect::default();
+        let measured = unsafe {
+            // SAFETY: `hwnd` is live and `client` is writable storage for the returned rectangle.
+            ffi::GetClientRect(hwnd, &mut client)
+        };
+        if measured == 0 {
+            let error = last_error("could not measure the initial window size");
+            unsafe {
+                // SAFETY: This constructor created the HWND and no Window owner was returned.
+                ffi::DestroyWindow(hwnd);
+            }
+            return Err(error);
+        }
         Ok(Self {
             hwnd,
-            width: config.width,
-            height: config.height,
+            width: client.right.saturating_sub(client.left).max(0) as u32,
+            height: client.bottom.saturating_sub(client.top).max(0) as u32,
             closed: false,
         })
     }
@@ -217,6 +232,10 @@ impl Window for WindowsWindow {
 
     fn scale_factor(&self) -> f32 {
         super::dpi::scale(self.hwnd).factor()
+    }
+
+    fn present(&mut self, framebuffer: &Framebuffer, damage: &[Rect]) -> Result<()> {
+        super::present::present(self.hwnd, framebuffer, damage)
     }
 
     fn set_clipboard_text(&mut self, text: &str) -> Result<()> {
