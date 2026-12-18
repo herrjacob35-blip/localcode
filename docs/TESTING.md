@@ -11,6 +11,18 @@ The CI workflow runs these on Linux and Windows. The Phase 0 license audit
 checks every Rust source file for the required SPDX header and rejects entries
 in Cargo dependency sections.
 
+Platform checks can be run with:
+
+```sh
+cargo clippy --all-targets --locked -- -D warnings
+cargo clippy --target x86_64-pc-windows-gnu --all-targets --locked -- -D warnings
+```
+
+With an available local X11 display, `cargo run` opens the native platform
+window. The X11 clipboard can be smoke-tested without changing normal test
+behavior by setting `LOCALCODE_TEST_X11=1` and running
+`cargo test --lib x11_clipboard_roundtrip_if_explicitly_enabled`.
+
 The full planned test suite includes buffer property tests, parser mutation
 tests, atomic-save/recovery/path-safety tests, a network policy test, and local
 mock-server tests. Most are scaffolds and do not yet validate product behavior.

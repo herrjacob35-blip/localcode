@@ -1,14 +1,25 @@
 // SPDX-License-Identifier: Apache-2.0
-//! Dpi module for localcode.
+//! Win32 per-window DPI query with a safe 96-DPI fallback.
 
-/// Public scaffold for the dpi module.
-#[derive(Debug, Default)]
-pub struct Dpi;
+use crate::platform::dpi::DpiScale;
+
+use super::ffi;
+
+/// Returns the display scale for a valid native window handle.
+pub(super) fn scale(hwnd: ffi::Hwnd) -> DpiScale {
+    let dpi = {
+        // SAFETY: The caller passes a live HWND owned by its WindowsWindow.
+        unsafe { ffi::GetDpiForWindow(hwnd) }
+    };
+    DpiScale::from_dpi(dpi)
+}
 
 #[cfg(test)]
 mod tests {
+    use crate::platform::dpi::DpiScale;
+
     #[test]
-    fn scaffold_is_constructible() {
-        let _ = super::Dpi;
+    fn shared_scale_has_a_baseline() {
+        assert_eq!(DpiScale::default().factor(), 1.0);
     }
 }

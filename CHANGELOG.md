@@ -6,4 +6,7 @@
 - Added crate-wide startup errors, command-line parsing, platform paths, and
   local file logging.
 - Added an SPDX/dependency audit test and initial CI/documentation.
-- The graphical editor, file editing, and local AI features remain unimplemented.
+- Added the initial native platform layer: Linux/X11 and Win32 windows,
+  event/message pumping, resize/input/close events, DPI scale, and plain-text
+  clipboard support.
+- Graphics, editing, and local AI features remain unimplemented.

@@ -1,4 +1,4 @@
-# Architecture and Phase 0 boundaries
+# Architecture and Phase 1 boundaries
 
 ## Module boundaries
 
@@ -9,9 +9,10 @@ integration; `gfx`, `font`, and `ui` form the rendering/toolkit layers;
 isolated supporting subsystems. `main.rs` is a small binary entry point and
 `lib.rs` exposes the library modules.
 
-This phase creates the module boundaries and public scaffolds only. Most
-modules intentionally contain no product behavior yet. The initial executable
-supports help/version and reports that graphical startup is not implemented.
+Phase 0 created the module boundaries and public scaffolds. Phase 1 adds a
+native window interface and event processing; most non-platform modules still
+contain no product behavior. The native window is blank because graphics and
+widgets are later phases.
 
 ## Data flow planned for implementation
 
@@ -28,13 +29,19 @@ reviewable diff. The backend must enforce the loopback policy before opening a
 socket. AI output is untrusted and cannot directly modify a buffer. Optional
 LSP and git integrations are separate, disabled-by-default components.
 
+The Phase 1 platform boundary returns normalized resize, key, text, mouse,
+redraw, and close events and accepts title, scale, and clipboard operations.
+Linux speaks a bounded X11 subset over a local Unix socket; Windows calls a
+small declared Win32 API surface. All operating-system unsafe blocks are
+confined to `src/platform/`.
+
 ## Decisions and constraints
 
 - The Cargo dependency sections remain empty. All parsing, UI, networking, and
   platform support must be implemented in this repository using `std` and
   narrowly scoped OS FFI.
 - Windows and Linux/X11 are the first targets; macOS is deferred.
-- Phase 0 deliberately does not claim that the editor is usable. Work proceeds
+- Phase 1 deliberately does not claim that the editor is usable. Work proceeds
   in the order documented by the product specification.
 - No shell/terminal feature is planned for v0.0.1; any process launch must use
   fixed argument arrays and remain limited to the approved integrations.

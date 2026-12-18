@@ -5,6 +5,8 @@ use crate::cli::{self, Request};
 use crate::error::Result;
 use crate::logging;
 use crate::paths::DirectorySet;
+use crate::platform::{self, PlatformEvent, WindowConfig};
+use std::time::Duration;
 
 /// Parses startup arguments and dispatches the supported startup request.
 pub fn run() -> Result<()> {
@@ -22,13 +24,19 @@ pub fn run() -> Result<()> {
             if options.safe_mode {
                 println!("localcode safe mode is enabled");
             }
+            let mut window = platform::open_window(WindowConfig::default())?;
             if let Some(path) = options.project {
-                println!(
-                    "Phase 0 scaffold: project opening is not available yet ({})",
-                    path.display()
-                );
-            } else {
-                println!("localcode Phase 0 scaffold; the editor window is not available yet");
+                logging::log(
+                    "INFO",
+                    &format!("project path supplied: {}", path.display()),
+                )?;
+            }
+            loop {
+                if window.poll_event(Duration::from_secs(60))?
+                    == Some(PlatformEvent::CloseRequested)
+                {
+                    break;
+                }
             }
         }
     }
