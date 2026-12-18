@@ -1,14 +1,11 @@
 // SPDX-License-Identifier: Apache-2.0
-//! Permissions module for localcode.
+// SPDX-License-Identifier: Apache-2.0
+//! Read-only and permission helpers.
 
-/// Public scaffold for the permissions module.
-#[derive(Debug, Default)]
-pub struct Permissions;
+use std::path::Path;
 
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn scaffold_is_constructible() {
-        let _ = super::Permissions;
-    }
+pub fn readonly(path: &Path) -> bool {
+    std::fs::metadata(path)
+        .map(|metadata| metadata.permissions().readonly())
+        .unwrap_or(true)
 }

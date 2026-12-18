@@ -29,4 +29,9 @@
   indentation folds, gutter widths, encoding and line-ending detection,
   word navigation, whitespace cleanup, keymap actions, large-file thresholds,
   and visible-line viewport state.
+- Added Phase 6 filesystem foundations: project-root opening and canonical
+  validation, project-jail path normalization, iterative bounded directory
+  walking, glob and .gitignore-style matching, atomic same-directory writes,
+  read-only/full-disk error paths, recovery snapshots, polling change detection,
+  recent projects, permissions, and bounded find-in-files.
 - Graphics, editing, and local AI features remain unimplemented.

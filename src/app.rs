@@ -9,6 +9,7 @@ use crate::editor::view::View;
 use crate::editor::Buffer;
 use crate::error::Result;
 use crate::font::Rasterizer;
+use crate::fs::project::Project;
 use crate::gfx::color::Color;
 use crate::gfx::damage::Damage;
 use crate::gfx::framebuffer::Framebuffer;
@@ -36,6 +37,7 @@ struct UiState {
     history: History,
     line_index: LineIndex,
     view: View,
+    project: Option<Project>,
 }
 
 impl UiState {
@@ -63,6 +65,7 @@ impl UiState {
             history: History::default(),
             line_index,
             view: View::new(30),
+            project: None,
         }
     }
     fn resize(&mut self, width: u32, height: u32) {
@@ -203,6 +206,17 @@ pub fn run() -> Result<()> {
             draw_canvas(&mut framebuffer, &ui);
             window.present(&framebuffer, &damage.take())?;
             if let Some(path) = options.project {
+                match Project::open(&path) {
+                    Ok(project) => {
+                        ui.project = Some(project);
+                        damage.mark_full();
+                        draw_canvas(&mut framebuffer, &ui);
+                        window.present(&framebuffer, &damage.take())?;
+                    }
+                    Err(error) => {
+                        logging::log("ERROR", &format!("could not open project: {error}"))?;
+                    }
+                }
                 logging::log(
                     "INFO",
                     &format!("project path supplied: {}", path.display()),
@@ -310,14 +324,18 @@ fn draw_canvas(framebuffer: &mut Framebuffer, ui: &UiState) {
     );
     let (line, column) = ui.line_index.line_col(ui.cursor.offset);
     let status = format!(
-        "Ln {}, Col {}  UTF-8  LF  {}",
+        "Ln {}, Col {}  UTF-8  LF  {}{}",
         line + 1,
         column + 1,
         if ui.history.undo_len() > 0 {
             "Modified"
         } else {
             "Ready"
-        }
+        },
+        ui.project
+            .as_ref()
+            .map(|project| format!("  {}", project.root.display()))
+            .unwrap_or_default()
     );
     draw_text(
         framebuffer,

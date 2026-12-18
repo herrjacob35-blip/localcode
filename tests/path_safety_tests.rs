@@ -1,14 +1,20 @@
 // SPDX-License-Identifier: Apache-2.0
-//! Path Safety Tests module for localcode.
-
-/// Public scaffold for the path safety tests module.
-#[derive(Debug, Default)]
-pub struct PathSafetyTests;
-
 #[cfg(test)]
 mod tests {
     #[test]
-    fn scaffold_is_constructible() {
-        let _ = super::PathSafetyTests;
+    fn traversal_is_rejected_or_normalized() {
+        let root = std::env::temp_dir().join("localcode-project");
+        assert!(localcode::fs::path_safe::inside(
+            &root,
+            &root.join("src/main.rs")
+        ));
+        assert!(!localcode::fs::path_safe::inside(
+            &root,
+            &root.join("../secret")
+        ));
+        assert_eq!(
+            localcode::fs::path_safe::normalize(&root.join("src/../main.rs")),
+            root.join("main.rs")
+        );
     }
 }

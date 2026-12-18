@@ -1,14 +1,26 @@
 // SPDX-License-Identifier: Apache-2.0
-//! Recent module for localcode.
+// SPDX-License-Identifier: Apache-2.0
+//! Bounded recent-project list.
 
-/// Public scaffold for the recent module.
-#[derive(Debug, Default)]
-pub struct Recent;
+use std::path::{Path, PathBuf};
 
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn scaffold_is_constructible() {
-        let _ = super::Recent;
+#[derive(Debug, Clone)]
+pub struct Recent {
+    pub paths: Vec<PathBuf>,
+    limit: usize,
+}
+
+impl Recent {
+    pub fn new(limit: usize) -> Self {
+        Self {
+            paths: Vec::new(),
+            limit: limit.min(50),
+        }
+    }
+    pub fn add(&mut self, path: impl AsRef<Path>) {
+        let path = path.as_ref();
+        self.paths.retain(|existing| existing != path);
+        self.paths.insert(0, path.to_path_buf());
+        self.paths.truncate(self.limit);
     }
 }

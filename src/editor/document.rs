@@ -1,5 +1,4 @@
 // SPDX-License-Identifier: Apache-2.0
-// SPDX-License-Identifier: Apache-2.0
 //! Buffer plus path and dirty state.
 
 use std::path::PathBuf;

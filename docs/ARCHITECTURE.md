@@ -21,6 +21,11 @@ view phase adds direct text-buffer rendering. Phase 5 adds a bounded UTF-8
 buffer, line index, cursor/selection, history, search/replace, and small
 editor view primitives. The native app maps UTF-16 text and key events into
 these operations while file/document and syntax surfaces remain separate.
+Phase 6 adds project roots and filesystem boundaries: normalized project-jail
+paths, iterative bounded directory walks, glob/gitignore matching, atomic
+same-directory writes with fsync and permission preservation, state-dir
+recovery snapshots, polling change stamps, recent-project state, and bounded
+find-in-files. Directory and document UIs remain later phases.
 
 ## Data flow planned for implementation
 

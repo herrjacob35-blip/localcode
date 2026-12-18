@@ -81,4 +81,18 @@
   small text-input surface remain future phases.
 - **Next:** Phase 6 files and project operations.
 
+## Phase 6 — Files and project
+
+- **Works:** project opening and canonical roots, project-jail path
+  normalization, iterative bounded directory walking with symlink avoidance,
+  `*`/`?` and simple gitignore matching, 256 MiB atomic same-directory writes
+  with fsync and permission preservation, read-only target checks, state-dir
+  recovery snapshots, polling file stamps, recent-project state, permissions,
+  bounded find-in-files, and startup project-path display.
+- **Stubbed:** native explorer UI, multi-tab document loading, session restore
+  persistence, quick-open UI, rename/delete confirmation, external-change
+  reload/overwrite/compare actions, and background find-in-files threading
+  remain future work.
+- **Next:** Phase 7 incremental syntax highlighting.
+
 This is still not a usable code editor or release-quality beta.

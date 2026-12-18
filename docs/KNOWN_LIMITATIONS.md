@@ -13,6 +13,10 @@ The Phase 5 editor core provides text-buffer operations but the full multi-tab
 editor, column selection, zoom, wrapping, find UI, gutter, file loading, and
 document save behavior are not yet implemented.
 
+Phase 6 provides filesystem APIs but not yet a project explorer, tabbed file
+loading/saving UI, quick open, background find-in-files, external-change
+dialogs, or persisted session restore.
+
 Planned limitations for the first release include no macOS support, no terminal,
 limited original-font Unicode coverage, and no complex text shaping or
 right-to-left layout. The current X11 backend delivers raw keycodes rather than

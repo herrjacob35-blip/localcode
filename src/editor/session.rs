@@ -1,5 +1,4 @@
 // SPDX-License-Identifier: Apache-2.0
-// SPDX-License-Identifier: Apache-2.0
 //! Open-tab and cursor session metadata.
 
 use std::path::PathBuf;

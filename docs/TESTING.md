@@ -29,6 +29,8 @@ native toolkit gallery. Layout tests cover split/inset layout, focus cycling,
 scroll clamping, text input, and checkbox state.
 Buffer tests cover UTF-8 insert/delete, line-index consistency, and
 hand-written seeded property sequences for random edits.
+Filesystem tests cover atomic replacement, read-only targets, recovery snapshots,
+project traversal normalization, and gitignore-style negation.
 
 The full planned test suite includes buffer property tests, parser mutation
 tests, atomic-save/recovery/path-safety tests, a network policy test, and local
